@@ -41,3 +41,4 @@ __pycache__/
 /mobile/*.key
 /mobile/*.mobileprovision
 /mobile/credentials.json
+/.wrangler/

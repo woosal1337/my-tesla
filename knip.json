@@ -11,5 +11,17 @@
     "src/components/ui/**": ["exports", "types"],
     "src/lib/app/contract.ts": ["types"]
   },
-  "ignoreBinaries": ["sips"]
+  "ignoreBinaries": ["sips"],
+  "next": {
+    "entry": [
+      "next.config.ts",
+      "src/{instrumentation,middleware,proxy}.ts",
+      "src/app/global-error.tsx",
+      "src/app/**/{error,layout,loading,not-found,page,template,default}.tsx",
+      "src/app/**/route.ts",
+      "src/app/{manifest,sitemap,robots}.ts",
+      "src/app/**/{icon,apple-icon,opengraph-image,twitter-image}.tsx",
+      "src/app/{layout,page}.landing.tsx"
+    ]
+  }
 }

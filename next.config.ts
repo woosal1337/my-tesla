@@ -43,4 +43,14 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const staticLandingConfig: NextConfig = {
+  typescript: { ignoreBuildErrors: true },
+  output: "export",
+  pageExtensions: ["landing.tsx", "landing.ts"],
+  images: { unoptimized: true },
+  poweredByHeader: false,
+};
+
+export default process.env.STATIC_LANDING === "1"
+  ? staticLandingConfig
+  : nextConfig;

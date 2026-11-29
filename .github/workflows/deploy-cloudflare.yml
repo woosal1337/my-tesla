@@ -1,0 +1,48 @@
+name: Deploy landing to Cloudflare
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy the static landing page
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.3
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build the static landing page
+        env:
+          STATIC_LANDING: "1"
+          SITE_URL: https://mytesla.chele.bi
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: bun run build
+
+      - name: Add redirects and headers
+        run: |
+          printf '%s\n' '/cars/* / 301' '/setup / 301' '/login / 301' '/invite / 301' '/reset / 301' '/account / 301' > out/_redirects
+          printf '%s\n' '/*' '  X-Content-Type-Options: nosniff' '  X-Frame-Options: DENY' '  Referrer-Policy: strict-origin-when-cross-origin' '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()' '  Cross-Origin-Opener-Policy: same-origin' > out/_headers
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.168.0"
+          command: deploy

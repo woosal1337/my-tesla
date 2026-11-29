@@ -20,7 +20,6 @@ import type { ReactNode } from "react";
 import { LandingNav } from "@/components/landing/landing-nav";
 import { analyticsEvents, eventProps, outboundProps } from "@/lib/analytics";
 import { LogoTile } from "@/components/tesla-mark";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { project } from "@/lib/project";
 import { cn } from "@/lib/utils";
 
@@ -219,9 +218,13 @@ function Screenshot({
 export function Landing({
   stars,
   counted,
+  live = true,
+  themeToggle,
 }: {
   stars: number | null;
   counted: boolean;
+  live?: boolean;
+  themeToggle?: ReactNode;
 }) {
   return (
     <div className="min-h-dvh">
@@ -239,9 +242,9 @@ export function Landing({
           </Link>
           <LandingNav docsUrl={project.docsUrl} />
           <div className="flex items-center gap-2">
-            <ThemeToggle />
+            {themeToggle}
             <GitHubButton stars={stars} />
-            <DemoButton place="header" />
+            {live && <DemoButton place="header" />}
           </div>
         </div>
       </header>
@@ -260,7 +263,7 @@ export function Landing({
             Tesla app.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <DemoButton size="lg" place="hero" />
+            {live && <DemoButton size="lg" place="hero" />}
             <a
               href={project.installUrl}
               {...eventProps(analyticsEvents.installOpen, { place: "hero" })}
@@ -378,22 +381,24 @@ export function Landing({
           </ul>
         </Section>
 
-        <section className="mb-20 rounded-2xl bg-card px-6 py-14 text-center md:py-20">
-          <Database
-            className="mx-auto size-6 text-primary"
-            strokeWidth={1.75}
-          />
-          <h2 className="mx-auto mt-4 max-w-xl text-[28px] leading-tight font-medium md:text-[36px]">
-            See it with 60 days of demo data.
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-            The demo uses synthetic drives around Phoenix, Arizona. Your
-            settings in the demo stay in your browser.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <DemoButton size="lg" place="cta" />
-          </div>
-        </section>
+        {live && (
+          <section className="mb-20 rounded-2xl bg-card px-6 py-14 text-center md:py-20">
+            <Database
+              className="mx-auto size-6 text-primary"
+              strokeWidth={1.75}
+            />
+            <h2 className="mx-auto mt-4 max-w-xl text-[28px] leading-tight font-medium md:text-[36px]">
+              See it with 60 days of demo data.
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+              The demo uses synthetic drives around Phoenix, Arizona. Your
+              settings in the demo stay in your browser.
+            </p>
+            <div className="mt-8 flex justify-center">
+              <DemoButton size="lg" place="cta" />
+            </div>
+          </section>
+        )}
       </main>
 
       <footer className="border-t border-border">

@@ -1,3 +1,5 @@
+import { Button } from "@/components/button";
+import { useNow } from "@/hooks/use-now";
 import type { OverviewMenuKey, OverviewPage } from "@contract";
 import { useRouter, type Href } from "expo-router";
 import { Linking, StyleSheet, useWindowDimensions, View } from "react-native";
@@ -97,6 +99,8 @@ function useActions(page: OverviewPage): QuickAction[] {
 
 function Stage({ page }: { page: OverviewPage }) {
   const actions = useActions(page);
+  const router = useRouter();
+  const now = useNow(30000);
   return (
     <View style={styles.stage}>
       <CarStage
@@ -110,6 +114,12 @@ function Stage({ page }: { page: OverviewPage }) {
         <EmptyState
           title={`No data from ${page.car.name} yet`}
           text={page.empty}
+        />
+      ) : null}
+      {page.recap && page.recap.endsAt > now.getTime() ? (
+        <Button
+          label={page.recap.label}
+          onPress={() => router.push("/recap")}
         />
       ) : null}
       <QuickActions actions={actions} />

@@ -4,10 +4,19 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Vers
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-16
+
+### Added
+
+- From December 1 through 31, open **Overview** and select **Play my {year} recap**. The web and mobile apps use the time zone in Settings. The story covers drives and charges that finished this year. It also shows software updates and counts of places. [Decision 0046](docs/decisions/0046-december-recap.md) explains the calculations.
+- Pause the story or open **View summary** for monthly totals and 18 badges. Each badge shows its rule and your progress. A badge you earned shows the first date you met its goal.
+- The story uses up to three views of your car from Tesla. It keeps the proportions of each image. If you hide the car on Overview, the recap hides it too.
+
 ### Changed
 
+- The public landing page now runs as a static site on Cloudflare. The dashboard still runs on the My Tesla server.
 - The demo car always charges at 11 kW to 90%. The Overview, the Live card, and the activity island on each car page show the charge with the time to full. Before, the demo car was parked and the island showed only the update that was ready.
-- The tire pressure on the Overview follows the outside temperature, on the web and in the mobile app. Tesla gives a change of about 1 psi for each 6 °C, so a tire set to 42 psi at 20 °C reads about 37 psi at −10 °C and about 45 psi at 35 °C. A tire is correct when it is in the range from that value to 42 psi, for example 37 to 42 psi at −10 °C. Before, the Overview compared every tire with 42 psi, and 37 psi showed as 5 psi under on a cold day. The note gives the range and the temperature, and in the cold it says that Tesla still asks for 42 psi cold. The app needs this server version, and needs no update.
+- The tire pressure display on Overview now accounts for the outside temperature. The web and mobile apps use the same calculation on the server.
 
 ### Fixed
 
@@ -327,7 +336,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Vers
 - README screenshots of every page.
 - Documentation for installation, the database role, authentication, configuration, privacy, upgrades, and troubleshooting.
 
-[Unreleased]: https://github.com/woosal1337/my-tesla/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/woosal1337/my-tesla/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/woosal1337/my-tesla/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/woosal1337/my-tesla/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/woosal1337/my-tesla/compare/v2.2.2...v2.3.0
 [2.2.2]: https://github.com/woosal1337/my-tesla/compare/v2.2.1...v2.2.2

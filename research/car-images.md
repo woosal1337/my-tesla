@@ -283,3 +283,13 @@ A paint code and a wheel code do not depend on each other within a generation, s
 - [evcc discussion #16624][evcc16624], [teslamateapi #477][tma477], the [Home Assistant Teslemetry fixture][ha], and the [Tesla API docs of timdorr][timdorr]
 - Code tables: [Kemmey-TeslaWatch][kemmey], [tesla-vehicle-config-decoder][tn9], and [tesla_order_tracker][tracker]
 - [Tesla legal resources][tesla-legal]
+
+## December recap views
+
+On 2026-12-16 we checked 11 sample configurations and kept 31 full-car views. We checked PNG dimensions and transparent margins. We then inspected the images on light and dark surfaces. The [Tesla Model Y configurator](https://www.tesla.com/modely/design) shows the Stealth Grey paint and the 18-inch Aperture wheels used in the demo.
+
+1. Keep the configuration that `carImage()` selects. Use the original Overview image while the larger front view loads. Request the other views only in the recap. Send no VIN or location to Tesla.
+2. For the current compositor, use `size=1440`. Ask Tesla to frame the car in a 1280 by 720 area at (320, 174) on its 1920 by 1080 canvas. Use 1504 by 846 at (208, 116) for the Cybertruck. Both areas have the original 16:9 ratio. In the [Juniper sample](https://static-assets.tesla.com/configurator/compositor?options=%24MTY61%2C%24PN01%2C%24WY18P%2C%24IBB3&view=FRONT34&model=my&size=1440&bkba_opt=1&context=design_studio_2&crop=1280%2C720%2C320%2C174&overlay=0) this gives about 1200 pixels across the body. The standard frame gives about 800. The 1920 version of the standard image used a limited palette. A 1920 request with the tighter frame failed.
+3. Use `SIDE` and `REAR34` for the other current views. For the earlier compositor, use `size=1920` with the original framing and `STUD_SIDE` or `STUD_REAR`. Tesla supplies no full rear view for the older Model 3 in this test. Its image shows the taillight. The older Model S rear image lacks glass and body details. Omit both. Exclude interiors and wheel close-ups.
+4. Store the bounds of the visible body for each angle in `src/lib/recap-vehicle.ts`. Measure pixels with alpha above 90 out of 255. Ignore rows and columns with at most three such pixels. Fit the car within 93% of the width and 90% of the height. Keep the image at 16:9 and center the body. Leave space for the shadow.
+5. Full color depends on the model. Some earlier images use a palette at both sizes. Tesla can change these undocumented views. Check all three angles again after a change to the compositor or the car options.

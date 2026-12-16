@@ -354,6 +354,7 @@ export type CarImageFrame = {
 };
 
 export type OverviewPage = {
+  recap?: RecapOffer | null;
   car: {
     id: number;
     name: string;
@@ -445,3 +446,67 @@ export type PairStatus =
   { status: "pending" } | { status: "active"; user: AppUser };
 
 export type AppMe = { user: AppUser; device: { name: string | null } };
+
+export type RecapOffer = { year: number; label: string; endsAt: number };
+
+export type RecapBadge = {
+  id: string;
+  name: string;
+  value: string;
+  rule: string;
+  earned: string | null;
+  label: string;
+};
+
+export type RecapPhoto = { url: string; frame: CarImageFrame };
+
+export type RecapVehicle = {
+  overview: RecapPhoto;
+  front: RecapPhoto;
+  side: RecapPhoto;
+  rear: RecapPhoto | null;
+};
+
+export type RecapChapter = {
+  title: string;
+  value: string;
+  detail: string;
+  facts: { name: string; value: string }[];
+  shot:
+    | "travel"
+    | "distance"
+    | "hour"
+    | "destinations"
+    | "ascent"
+    | "recovery"
+    | "plugged"
+    | "network"
+    | "charge"
+    | "capacity"
+    | "cost"
+    | "software"
+    | "collection";
+  label: string;
+};
+
+export type RecapMonth = {
+  name: string;
+  distance: string;
+  drives: string;
+  energy: string;
+  label: string;
+};
+
+export type RecapPage = {
+  vehicle: RecapVehicle | null;
+  animate: boolean;
+  title: string;
+  subtitle: string;
+  year: number;
+  endsAt: number;
+  empty: string | null;
+  chapters: RecapChapter[];
+  badges: RecapBadge[];
+  months: RecapMonth[];
+  collection: string;
+};

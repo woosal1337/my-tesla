@@ -120,6 +120,7 @@ async function pagesToCheck(browser: Browser): Promise<string[]> {
     `${car}/battery`,
     `${car}/stats`,
     `${car}/stats/year`,
+    `${car}/stats/recap`,
     `${car}/places`,
     `${car}/timeline`,
     `${car}/settings`,

@@ -1,3 +1,4 @@
+import { RecapLink } from "@/components/recap-link";
 import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -134,6 +135,11 @@ export default async function OverviewPage({
         {renderUrl && <div aria-hidden className="hero-spacer hidden" />}
       </div>
 
+      <RecapLink
+        href={carPath(car, "/stats/recap")}
+        zone={f.timeZone}
+        renderedAt={now.getTime()}
+      />
       {!hasData ? (
         <EmptyState title={`No data from ${car.name} yet`} className="mt-10">
           TeslaMate fills this page after {car.name} wakes up and sends its

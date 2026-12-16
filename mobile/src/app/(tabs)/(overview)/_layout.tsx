@@ -10,6 +10,14 @@ export default function OverviewLayout() {
         name="index"
         options={{ title: "Overview", headerShown: overviewHeaderShown }}
       />
+      <Stack.Screen
+        name="recap"
+        options={{
+          presentation: "fullScreenModal",
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
       <Stack.Screen name="status" options={{ title: "Status" }} />
       <Stack.Screen name="location" options={{ title: "Location" }} />
     </Stack>

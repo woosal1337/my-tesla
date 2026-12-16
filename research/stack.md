@@ -6,8 +6,8 @@ Research date: 2026-09-30
 
 | Component | Selection | Reason |
 |---|---|---|
-| Runtime | Node.js 24 LTS | Next.js 16.3.8 needs 20.9 or newer. 24 is the active LTS line. |
-| Framework | Next.js 16.3.8, App Router, `src/` directory | The current release. Server components keep the database on the server. |
+| Runtime | Node.js 24 LTS | Next.js 16.4.5 needs 20.9 or newer. 24 is the active LTS line. |
+| Framework | Next.js 16.4.5, App Router, `src/` directory | Server components keep the database on the server. |
 | Package manager and tests | Bun 1.4.3 | The owner's choice for the whole project. `bun test` removes the need for Vitest. |
 | Language | TypeScript 5.9.3 | `create-next-app` pins `^5`. TypeScript 7.0.2 is out, but the source gate needs the compiler API of version 5. |
 | Styles | Tailwind CSS 4.3.3 | Chosen by the scaffolder. The Tesla theme builds on it. |
@@ -67,3 +67,7 @@ Open questions:
 1. Upgrade Bun to 1.4.2 on every machine and in CI together.
 2. ESLint 10 is out. `create-next-app` still installs ESLint 9.
 3. The image uses `node:24-bookworm-slim` with the Bun binary from `oven/bun:1.4.3-slim` for the build.
+
+## Web security update (2026-12-16)
+
+Use Next.js 16.4.5 and the matching ESLint config. GitHub listed nine alerts for 16.3.8. The fixes for [image handling](https://github.com/advisories/GHSA-2464-fhr4-w9xw) and [cached results](https://github.com/advisories/GHSA-673q-mjm6-r5xr) start at 16.4.1. The [later cache fixes](https://github.com/advisories/GHSA-rhh4-g77r-r9qj) need 16.4.5. Keep Node.js and React at their current versions. See the [16.4.5 release](https://github.com/vercel/next.js/releases/tag/v16.4.5).

@@ -14,6 +14,7 @@ export class SignedOutError extends ApiError {
 type RequestOptions = {
   method?: "GET" | "PUT" | "POST" | "DELETE";
   body?: unknown;
+  timeoutMs?: number;
 };
 
 async function serverMessage(response: Response): Promise<string | null> {
@@ -32,7 +33,10 @@ export async function request(
   options: RequestOptions = {},
 ): Promise<unknown> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(
+    () => controller.abort(),
+    options.timeoutMs ?? timeoutMs,
+  );
   let response: Response;
   try {
     response = await fetch(`${connection.url}${path}`, {

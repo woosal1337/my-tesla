@@ -16,6 +16,12 @@ The saved Settings stay in the `/data` volume. A new version reads the old file.
 
 To pin one version, use a tag such as `ghcr.io/woosal1337/my-tesla:1.0.0` instead of `latest`.
 
+## Upgrade to 2.5
+
+Update the server to get the December recap on the web. For the recap on a phone, also build the mobile app from the same release. An older app can still use the server. The recap needs no new settings or database changes.
+
+From December 1 through 31, select **Play my {year} recap** on Overview. The dates follow the time zone in Settings. The Year page stays available all year.
+
 ## Upgrade to 2.0
 
 Version 2.0 signs people in itself. Read [Accounts and sign-in](authentication.md) first.

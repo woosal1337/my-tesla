@@ -1,3 +1,4 @@
+import { chapterViews } from "../../../shared/recap-photos";
 import type {
   AppMe,
   AppUser,
@@ -12,6 +13,7 @@ import type {
   PairClaim,
   PairStatus,
   PushCatalog,
+  RecapPage,
   ReportPage,
   SettingsPage,
   TimelinePage,
@@ -118,6 +120,7 @@ export const overviewPage = (value: unknown) =>
   shaped<OverviewPage>(
     value,
     (shape) =>
+      validOffer(shape.recap) &&
       isRecord(shape.car) &&
       isRecord(shape.activity) &&
       Array.isArray(shape.callouts) &&
@@ -277,3 +280,92 @@ export const reportPage = (value: unknown) =>
           item.path.startsWith("/api/cars/"),
       ),
   );
+
+function validOffer(value: unknown): boolean {
+  return (
+    value === null ||
+    value === undefined ||
+    (isRecord(value) &&
+      typeof value.label === "string" &&
+      Number.isInteger(value.year) &&
+      Number.isFinite(value.endsAt))
+  );
+}
+
+function texts(row: Shape, keys: string[]): boolean {
+  return keys.every((k) => typeof row[k] === "string");
+}
+
+export const recapPage = (value: unknown) =>
+  shaped<RecapPage>(
+    value,
+    (s) =>
+      texts(s, ["title", "subtitle", "collection"]) &&
+      typeof s.animate === "boolean" &&
+      validVehicle(s.vehicle) &&
+      Number.isInteger(s.year) &&
+      Number.isFinite(s.endsAt) &&
+      (s.empty === null ||
+        (typeof s.empty === "string" && s.empty.length > 0)) &&
+      Array.isArray(s.chapters) &&
+      s.chapters.length <= 24 &&
+      s.chapters.length > 0 === (s.empty === null) &&
+      s.chapters.every(
+        (c) =>
+          isRecord(c) &&
+          texts(c, ["title", "value", "detail", "label"]) &&
+          typeof c.shot === "string" &&
+          Object.hasOwn(chapterViews, c.shot) &&
+          Array.isArray(c.facts) &&
+          c.facts.every((r) => isRecord(r) && texts(r, ["name", "value"])),
+      ) &&
+      Array.isArray(s.badges) &&
+      s.badges.length <= 50 &&
+      s.badges.every(
+        (b) =>
+          isRecord(b) &&
+          typeof b.id === "string" &&
+          /^[a-z]{1,24}$/.test(b.id) &&
+          texts(b, ["name", "value", "rule", "label"]) &&
+          (b.earned === null || typeof b.earned === "string"),
+      ) &&
+      Array.isArray(s.months) &&
+      s.months.length <= 12 &&
+      s.months.every(
+        (m) =>
+          isRecord(m) &&
+          texts(m, ["name", "distance", "energy", "drives", "label"]),
+      ),
+  );
+
+function validVehicle(value: unknown): boolean {
+  return (
+    value === null ||
+    (isRecord(value) &&
+      validPhoto(value.overview) &&
+      validPhoto(value.front) &&
+      validPhoto(value.side) &&
+      (value.rear === null || validPhoto(value.rear)))
+  );
+}
+
+function validPhoto(value: unknown): boolean {
+  if (!isRecord(value) || !isRecord(value.frame)) return false;
+  const { left, top, width, height } = value.frame;
+  return (
+    typeof value.url === "string" &&
+    /^https:\/\/static-assets\.tesla\.com\/(configurator|v1)\/compositor\/?\?/.test(
+      value.url,
+    ) &&
+    typeof left === "number" &&
+    left >= 0 &&
+    typeof top === "number" &&
+    top >= 0 &&
+    typeof width === "number" &&
+    width >= 0.1 &&
+    width + left <= 1 &&
+    typeof height === "number" &&
+    height >= 0.1 &&
+    height + top <= 1
+  );
+}

@@ -21,6 +21,7 @@ import {
   overviewPage,
   appMe,
   pushCatalog,
+  recapPage,
   reportPage,
   settingsPage,
   timelinePage,
@@ -38,6 +39,7 @@ type AppQuery<T> = {
   read: (value: unknown) => T | null;
   enabled?: boolean;
   refetchInterval?: number;
+  timeoutMs?: number;
   keepPrevious?: boolean;
   stored?: string;
 };
@@ -76,7 +78,9 @@ function useAppQuery<T>(query: AppQuery<T>) {
   return useQuery({
     queryKey: [connection.url, ...query.key],
     queryFn: async () => {
-      const value = query.read(await request(connection, query.path));
+      const value = query.read(
+        await request(connection, query.path, { timeoutMs: query.timeoutMs }),
+      );
       if (value === null) {
         throw new ApiError("The server is not a My Tesla server.");
       }
@@ -158,6 +162,15 @@ export function useReport(
     path: `/api/app/cars/${carId}/report${range ? `?from=${range.from}&to=${range.to}` : ""}`,
     read: reportPage,
     keepPrevious: true,
+  });
+}
+
+export function useRecap(carId: number) {
+  return useAppQuery({
+    key: ["recap", carId],
+    path: `/api/app/cars/${carId}/recap`,
+    read: recapPage,
+    timeoutMs: 30000,
   });
 }
 

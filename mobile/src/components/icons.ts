@@ -4,6 +4,10 @@ import type { AndroidSymbol, SFSymbol } from "expo-symbols";
 export type IconName = { ios: SFSymbol; android: AndroidSymbol };
 
 export const icons = {
+  close: { ios: "xmark", android: "close" },
+  play: { ios: "play.fill", android: "play_arrow" },
+  pause: { ios: "pause.fill", android: "pause" },
+  replay: { ios: "arrow.counterclockwise", android: "replay" },
   check: { ios: "checkmark", android: "check" },
   chevron: { ios: "chevron.right", android: "chevron_right" },
   chevronLeft: { ios: "chevron.left", android: "chevron_left" },

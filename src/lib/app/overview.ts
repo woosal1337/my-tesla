@@ -1,3 +1,4 @@
+import { recapOffer } from "../recap-season";
 import { assessBatteryLevel, assessTire } from "../assessment";
 import type { Formatter } from "../format";
 import { historyText } from "../history/changes";
@@ -336,6 +337,7 @@ export function overviewPage(
     { key: "settings", title: "Settings", subtitle: null },
   ];
   return {
+    recap: recapOffer(now, f.timeZone),
     car: {
       id: car.id,
       name: car.name,

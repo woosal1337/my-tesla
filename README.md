@@ -1,162 +1,118 @@
 <p align="center">
-  <img src="docs/images/logo.svg" alt="My Tesla logo" width="112" height="112">
+  <a href="https://mytesla.chele.bi"><img src="docs/images/logo.svg" alt="My Tesla project site" width="76" height="76"></a>
 </p>
 
 <h1 align="center">My Tesla</h1>
 
-<p align="center">Your car data from TeslaMate, in the style of the Tesla app.</p>
-
-<p align="center"><a href="https://mytesla.chele.bi">Live demo</a> · <a href="docs/installation.md">Install</a> · <a href="#documentation">Docs</a></p>
+<p align="center">Your TeslaMate data on the web, iOS and Android. Hosted on your own server.</p>
 
 <p align="center">
-  <a href="https://mytesla.chele.bi">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/overview-dark.png">
-      <img src="docs/images/screenshots/overview-light.png" alt="The My Tesla Overview page with a Model Y, its battery level, and its range" width="900">
-    </picture>
-  </a>
+  <a href="https://github.com/woosal1337/my-tesla/releases/tag/v2.5.0">v2.5.0</a> ·
+  <a href="docs/screenshots.md">Screenshots</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="docs/mobile.md">Mobile</a> ·
+  <a href="#documentation">Docs</a>
 </p>
 
-A self-hosted, read-only web dashboard for the car data that [TeslaMate](https://github.com/teslamate-org/teslamate) records. It runs next to your TeslaMate stack, reads its PostgreSQL database with a read-only role, and shows the data in a clean, fast interface that follows the Tesla visual style.
+<p align="center">
+  <a href="docs/screenshots.md#web-dashboard"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/web-overview-dark.webp">
+    <img src="docs/images/screenshots/web-overview-light.webp" width="69%" alt="Web Overview with Juniper charging at 80%, the December recap and car details">
+  </picture></a>
+  <a href="docs/screenshots.md#mobile-app"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshots/ios/overview-dark.webp">
+    <img src="docs/images/screenshots/ios/overview-light.webp" width="28%" alt="iPhone Overview with the same Model Y, its charge limit and shortcuts to Timeline, Report and Year">
+  </picture></a>
+</p>
 
-> This project is an unofficial community tool and is not affiliated with, endorsed by, or supported by the official TeslaMate project.
->
-> "Tesla" and related marks are trademarks of Tesla, Inc. This project is not affiliated with Tesla, Inc.
+[TeslaMate](https://github.com/teslamate-org/teslamate) records your drives and charges. With My Tesla you can trace a trip, check charging costs or see how your battery changes over time. The server uses a **read-only** database account. Only the server connects to TeslaMate.
 
-## Features
+| Platform | Version | Get started |
+|---|---|---|
+| Web dashboard and API | [2.5.0](package.json) | [Install the server](docs/installation.md) · [Upgrade](docs/upgrading.md) |
+| iOS and Android | [1.0.0](mobile/app.config.ts) | [Build the app](docs/mobile.md#run-on-a-simulator-or-a-phone) · [Pair a phone](docs/mobile.md#sign-in-to-a-real-server) |
 
-| Page | Content |
-|---|---|
-| Overview | Battery and range, odometer, temperatures, software version, tire pressure with a slow-leak warning, last position on a map, today's activity strip, last drive and charge. With the optional MQTT feed: a Live card with locks, Sentry Mode, open doors and windows, charging with the end time, climate, software updates, driving, and navigation. |
-| December recap | A full-screen story for each car on the web and in the mobile app. Open it from Overview in December to see your year so far. The summary includes monthly totals and 18 badges. |
-| Drives | Trips by day. A trip joins the drives of one journey across short stops and charging stops, and a row shows its distance, duration, stops, and consumption. Each trip has its own page with the legs, the stops, and the charges on the way. Each drive has a route map, speed, power, elevation, and battery charts, the energy recovered, the climb, and a GPX export. All drives export as CSV. The Report page sums any date range on one map. |
-| Charging | All charging sessions, with energy, levels, power, and cost. A price per kWh in Settings gives a cost to each charge that TeslaMate has no cost for. Each session has a cost breakdown and power, voltage, and current charts. All sessions export as CSV. An insights page shows the cost per kWh for AC and DC, the cost per 100 km, the DC curves, the charging time from one battery level to another, when the car charges, and the top places. |
-| Timeline | One day at a time: driving, charging, parked, asleep, and offline time on a 24-hour strip |
-| Battery | Estimated health, capacity from the first long charge, range at 100 %, charge cycles, AC and DC energy, the charge level over time, time at each level, time online, asleep, and offline, the projected range by outside temperature and by battery level, idle drain |
-| Stats | Distance, the odometer over time, energy, cost, efficiency against temperature and speed, charging cost for each week or month, drive times, longest drives, tire pressure trend with a slow-leak warning, software updates. A year in review page shows the totals, the distance per month, the records, and the top places of one calendar year. |
-| Places | A map of visited and charging places, the most visited places, charging cost by place, the frequent routes with their typical, fastest, and slowest drive, the countries, states, and cities visited, a map of every road driven, geofences |
-| Settings | Units, date and time formats, number style, currency, charging prices, place names, maps, theme, tabs, and Overview cards. Saved on the server for each user. |
-
-Other properties:
-
-- **Read-only.** The app connects with a separate role that can only read. It refuses the TeslaMate superuser.
-- **Server-rendered.** Every value is read and formatted on the server. No database value reaches the browser without a server module.
-- **Light and dark.** The theme follows the system, or you choose one in Settings.
-- **Value colors.** Consumption, charging efficiency, battery health, parked drain, and tire pressure show green when better than usual and red when worse. A tooltip gives the expected value. Read [Value colors](docs/value-colors.md).
-- **Phone ready.** Every page works at 390 px wide, with a bottom tab bar.
-- **Mobile app.** An Expo app for iOS and Android in `mobile/` shows the Overview, and the server can send push alerts for a finished charge, a car left unlocked, a software update, or a tire warning. Read [Mobile app](docs/mobile.md).
+The mobile app has its own version number. For the December recap, use the server and mobile source from the same [v2.5.0 release](https://github.com/woosal1337/my-tesla/releases/tag/v2.5.0).
 
 ## Screenshots
 
-All screenshots show the synthetic data of the [live demo](https://mytesla.chele.bi).
+### Your year in December
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/screenshots/drive-dark.png" alt="A drive with its route on the map, distance, duration, consumption, and battery use"></td>
-    <td width="50%"><img src="docs/images/screenshots/charge-dark.png" alt="A Supercharger session with energy added, peak power, efficiency, cost, and the power curve"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Drive</b>: the route map and the drive totals</td>
-    <td align="center"><b>Charge</b>: energy, power curve, cost, and efficiency</td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/screenshots/battery-dark.png" alt="Battery health, capacity, range at 100 percent, and charge cycles"></td>
-    <td><img src="docs/images/screenshots/stats-dark.png" alt="Distance, energy, and temperature charts for each week"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Battery</b>: health, capacity, and idle drain</td>
-    <td align="center"><b>Stats</b>: distance, energy, efficiency, and tire pressure</td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/screenshots/places-dark.png" alt="A map of visited places and charging places"></td>
-    <td><img src="docs/images/screenshots/timeline-dark.png" alt="One day as a 24-hour strip of driving, charging, and parked time"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Places</b>: where the car goes and charges</td>
-    <td align="center"><b>Timeline</b>: one day, hour by hour</td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/screenshots/live-dark.png" alt="The Live card with the lock, the openings, charging, climate, and a software update"></td>
-    <td><img src="docs/images/screenshots/settings-dark.png" alt="The Settings page with units, date and time, and display options"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Live status</b>: locks, charging, and updates over MQTT</td>
-    <td align="center"><b>Settings</b>: units, formats, theme, and tabs</td>
-  </tr>
-</table>
+From December 1 through 31, Overview offers a recap for the current year in your account time zone. In 2026 the button reads **Play my 2026 recap**. The story uses completed drives and charges for the selected car. Open **View summary** for monthly totals and all 18 badges. Select a badge to see its goal and the first day you met it.
 
 <p align="center">
-  <img src="docs/images/screenshots/phone-overview.png" alt="The Overview page on a phone" width="260">
-  &nbsp;&nbsp;
-  <img src="docs/images/screenshots/phone-charging.png" alt="The Charging page on a phone" width="260">
+  <img src="docs/images/screenshots/ios/recap.webp" alt="Juniper drove 2,982 km across 58 days" width="32%">
+  <img src="docs/images/screenshots/ios/recap-side.webp" alt="The side view of Juniper on the busiest day of the year" width="32%">
+  <img src="docs/images/screenshots/ios/badge-detail.webp" alt="The Open Road badge shows 2,982 km against a 1,000 km goal" width="32%">
 </p>
+
+The [screen gallery](docs/screenshots.md) uses synthetic data around Phoenix, Arizona. It includes the [web dashboard](docs/screenshots.md#web-dashboard), [mobile browser](docs/screenshots.md#mobile-browser) and [iPhone app](docs/screenshots.md#mobile-app).
+
+### Trips and charging
+
+<p align="center">
+  <a href="docs/images/screenshots/drive-dark.png"><img src="docs/images/screenshots/drive-dark.png" alt="An 18 km route home from the office in Phoenix" width="49%"></a>
+  <a href="docs/images/screenshots/charge-insights-dark.png"><img src="docs/images/screenshots/charge-insights-dark.png" alt="Charging totals and two DC charge curves" width="49%"></a>
+</p>
+
+## Features
+
+| Find out | Web | Mobile app |
+|---|---|---|
+| Is the car locked? How long until it reaches the charge limit? | Overview → Live | Overview → Status |
+| Where did I stop on a trip? | Drives → select a trip | Drives → select a trip |
+| When did I drive, park or charge on a given day? | Overview → Timeline | Overview → Timeline |
+| How much did I spend on charging? | Charging → Insights | Charging → Charging insights |
+| How has battery capacity changed? | Battery | Insights → Battery |
+| Which routes do I drive most often? | Places | Insights → Places |
+| How does a past year compare? | Stats → Year in review | Overview → Year |
+| How can I export my data? | Drives and Charging for CSV files. Open a drive for GPX. | Drives → Report for CSV files. Open a drive for GPX. |
+
+[Live status](docs/live-status.md) and [phone alerts](docs/mobile.md#push-alerts) use the optional TeslaMate MQTT feed. My Tesla only reads the feed. Each account has its own units, time zone and map settings. The phone keeps its own theme.
 
 ## Quick start
 
-You need a running TeslaMate stack with Docker Compose.
+### Try the demo
 
-1. Create the read-only database role. Read [Connect to the TeslaMate database](docs/teslamate-database.md).
-2. Add the dashboard service to your TeslaMate Compose file:
+Run the demo on your computer with 60 days of synthetic records for two cars. You need Docker. The demo needs no Tesla account or database setup.
 
-   ```yaml
-   dashboard:
-     image: ghcr.io/woosal1337/my-tesla:latest
-     restart: unless-stopped
-     environment:
-       DATABASE_URL: postgresql://teslamate_ro:${TESLAMATE_RO_PASSWORD}@database:5432/teslamate
-       DISPLAY_TIME_ZONE: Europe/Berlin
-     volumes:
-       - dashboard-data:/data
-     ports:
-       - "127.0.0.1:3000:3000"
-   ```
+```bash
+docker run --rm -p 127.0.0.1:3000:3000 -e DEMO_MODE=1 ghcr.io/woosal1337/my-tesla:2.5.0
+```
 
-   Add `dashboard-data:` under the `volumes:` key at the end of the file.
+Open [Juniper in the local demo](http://localhost:3000/cars/2). The demo has no sign-in. Keep it separate from your own database. You can also [run it from source](docs/demo-site.md#run-it-locally).
 
-3. Start it with `docker compose up -d dashboard`.
-4. Serve port 3000 over HTTPS through your reverse proxy or tunnel. Read [Accounts and sign-in](docs/authentication.md).
-5. Open the setup link from `docker logs`, and create the admin account.
+### Connect your TeslaMate server
 
-The full guide is [Installation](docs/installation.md).
+1. [Create a read-only role](docs/teslamate-database.md) for the TeslaMate database.
+2. [Add the dashboard to Docker Compose](docs/installation.md#method-1-add-it-to-the-teslamate-compose-file). Keep the `/data` volume for accounts and settings.
+3. Serve the dashboard over HTTPS. Use the setup link in the server log to [create the first account](docs/authentication.md).
+4. To connect a phone, open **Settings → Mobile app → Pair a phone** on the web. Scan the code in the app and select **Allow** on the web.
 
 ## Documentation
 
-| Topic | Document |
+| Topic | Guide |
 |---|---|
-| Install with Docker, Docker Compose, Coolify, or from source | [Installation](docs/installation.md) |
-| Create the read-only role and reach the database | [Connect to the TeslaMate database](docs/teslamate-database.md) |
-| Accounts, sign-in, phones, and script tokens | [Accounts and sign-in](docs/authentication.md) |
-| Environment variables and user settings | [Configuration](docs/configuration.md) |
-| Show live locks, charging, and navigation from MQTT | [Live status](docs/live-status.md) |
-| Get the car status as JSON, and the CSV and GPX exports | [API](docs/api.md) |
-| Run the iOS and Android app, and set up push alerts | [Mobile app](docs/mobile.md) |
-| Which outside services the browser contacts | [Privacy](docs/privacy.md) |
-| Run or deploy the public demo | [Demo site](docs/demo-site.md) |
-| Update the app and TeslaMate | [Upgrading](docs/upgrading.md) |
-| What the green and red values mean | [Value colors](docs/value-colors.md) |
-| Fix common problems | [Troubleshooting](docs/troubleshooting.md) |
-| How the app is built | [Architecture](docs/architecture.md) and [decisions](docs/decisions/) |
-| Run the app from source and contribute | [Development](docs/development.md), [demo data](docs/demo-data.md), [quality gates](docs/quality.md), and [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Set up a server | [Installation](docs/installation.md) · [Database role](docs/teslamate-database.md) · [Upgrades](docs/upgrading.md) |
+| Manage access | [Accounts and sign-in](docs/authentication.md) · [Privacy and map settings](docs/privacy.md) |
+| Configure the dashboard | [Settings](docs/configuration.md) · [Live status](docs/live-status.md) · [Value colors](docs/value-colors.md) |
+| Use a phone | [Mobile setup](docs/mobile.md) · [Pairing](docs/mobile.md#sign-in-to-a-real-server) · [Push alerts](docs/mobile.md#push-alerts) |
+| Use data in other apps | [API and exports](docs/api.md) · [Calendar feed](docs/api.md#calendar-feed) |
+| Run the demo | [Demo site](docs/demo-site.md) · [Demo data](docs/demo-data.md) |
+| Fix a problem | [Troubleshooting](docs/troubleshooting.md) · [Security](SECURITY.md) |
+| Develop and contribute | [Development](docs/development.md) · [Quality checks](docs/quality.md) · [Contributing](CONTRIBUTING.md) |
+| Understand the code | [Architecture](docs/architecture.md) · [Decisions](docs/decisions/) · [Changelog](CHANGELOG.md) |
 
 ## Requirements
 
-| Part | Version |
-|---|---|
-| TeslaMate | 4.3.0 is tested. The app reads the TeslaMate schema directly, so check [Upgrading](docs/upgrading.md) after a TeslaMate upgrade. |
-| PostgreSQL | The database that TeslaMate uses |
-| Docker | Any version with Compose v2, for the container image |
-| Node.js and Bun | Node.js 24 and Bun 1.4.3, only to run from source |
+A live installation needs TeslaMate and its PostgreSQL database. The container supports Linux on AMD64 and ARM64. To build from source, use Node.js 24 and Bun 1.4.3. See the [mobile tool versions](docs/mobile.md#tools) for Xcode and Android.
 
-## Status
+My Tesla reads the TeslaMate schema directly. Check the [tested versions](docs/upgrading.md#tested-versions) when you upgrade TeslaMate.
 
-The pages work against TeslaMate 4.3.0 and against the [demo data](docs/demo-data.md). The [changelog](CHANGELOG.md) lists each release.
+## License and credits
 
-## License
+My Tesla uses the [GNU Affero General Public License v3.0 or later](LICENSE). Some queries follow the TeslaMate Grafana dashboards under the same license.
 
-[GNU Affero General Public License v3.0 or later](LICENSE). Some SQL in this project follows the logic of the TeslaMate Grafana dashboards, which use the same license.
+[TeslaMate](https://github.com/teslamate-org/teslamate) records the data. The interface uses [shadcn/ui](https://ui.shadcn.com), [mapcn](https://mapcn.dev), [Recharts](https://recharts.org), [MapLibre](https://maplibre.org/) and [NumberFlow](https://number-flow.barvian.me). [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [CARTO](https://carto.com/attributions) provide map data and tiles.
 
-## Thanks
-
-- [TeslaMate](https://github.com/teslamate-org/teslamate) records the data that this dashboard shows.
-- [shadcn/ui](https://ui.shadcn.com), [mapcn](https://mapcn.dev), [Recharts](https://recharts.org), [MapLibre GL JS](https://maplibre.org), and [NumberFlow](https://number-flow.barvian.me) give the interface parts.
-- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors and [CARTO](https://carto.com/attributions) give the map data and tiles.
+My Tesla is an independent community project. Tesla, Inc. and the TeslaMate project do not sponsor or support it. Tesla and related marks belong to Tesla, Inc.

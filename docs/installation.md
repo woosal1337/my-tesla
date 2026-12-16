@@ -15,12 +15,12 @@ The image is `ghcr.io/woosal1337/my-tesla`. The [image workflow](../.github/work
 | Tag | Meaning |
 |---|---|
 | `latest` | The newest release |
-| `1.0.0` | One exact release |
-| `1.0` | The newest patch of a minor release |
+| `2.5.0` | The [2.5.0 release](https://github.com/woosal1337/my-tesla/releases/tag/v2.5.0) |
+| `2.5` | The newest patch of the 2.5 release |
 | `sha-<commit>` | One commit |
 | `<branch>-test` | The newest manual build of a branch, for a test before a release |
 
-Until the first release exists, build the image yourself:
+Use `ghcr.io/woosal1337/my-tesla:2.5.0` to pin the version in the [screenshots](screenshots.md). To build your own image from source, run these commands.
 
 ```bash
 git clone https://github.com/woosal1337/my-tesla.git
@@ -28,7 +28,7 @@ cd my-tesla
 docker build -t my-tesla .
 ```
 
-Then use `my-tesla` as the image name in the examples below.
+If you built the image from source, use `my-tesla` as the image name in the examples below.
 
 The image:
 

@@ -17,7 +17,7 @@ The dashboard shows a location history. This page lists every place that data go
 |---|---|---|---|
 | Expo push service (`exp.host`), then Apple Push Notification service or Firebase Cloud Messaging | Only after a phone turns on an alert in the [mobile app](mobile.md), and only with the MQTT feed | The push token of the phone, the alert title, and a sentence with the car name and a value, such as "Rika reached 80%." or a software version. Never a position. | Turn off the alerts in the app, or press Disconnect |
 
-## What the browser asks from outside services
+## What the browser and mobile app request from outside services
 
 | Service | Request | What the service can see | How to stop it |
 |---|---|---|---|

@@ -1,40 +1,42 @@
 # Demo site
 
-The public site at https://mytesla.chele.bi runs the app with `DEMO_MODE=1`. It shows a landing page on `/` and the full dashboard on synthetic data. [Decision 0006](decisions/0006-built-in-demo-database.md) explains the design.
+The [public site](https://mytesla.chele.bi) shows the static landing page. To use the dashboard with synthetic data, [run the local demo](#run-it-locally). You can also [browse the screenshots](screenshots.md) without a server.
+
+| Build | What it serves |
+|---|---|
+| `STATIC_LANDING=1` at build time | The public page and image files. The [Cloudflare workflow](../.github/workflows/deploy-cloudflare.yml) deploys this build from `main`. It redirects `/cars/*` to `/`. |
+| `DEMO_MODE=1` on the Next.js server | The dashboard and the mobile API with two demo cars. [Decision 0006](decisions/0006-built-in-demo-database.md) explains the database. |
+
+The static page has no API for **Open the demo** in the app. For a simulator, see [Use a local server](mobile.md#use-a-local-server).
 
 ## What demo mode changes
 
 | Part | Normal install | Demo mode |
 |---|---|---|
-| Database | TeslaMate PostgreSQL, through `DATABASE_URL` | PGlite inside the server process, filled with 60 days of demo data |
-| `/` | Opens the start car | Shows the landing page |
-| Settings | Saved in `PREFERENCES_FILE` for each user | Saved in a cookie for each visitor |
-| Dashboard | No banner | A banner that says the data is synthetic |
-| Live card and activity island | From the MQTT feed, if `MQTT_URL` is set | Fixed demo values, with no live stream. The demo car always charges at 11 kW to 90%, with a full charge in 2.5 hours, so the Overview, the Live card, and the activity island show a charge. |
-| Theme | The TeslaMate default, often System | Dark, with a light and dark switch in the landing page header |
+| Data | TeslaMate on PostgreSQL | 60 days of records in PGlite |
+| Home page | The selected car | The landing page |
+| Settings | A file on the server for each account | A cookie in the browser |
+| Dashboard | No banner | A banner marks the data as synthetic |
+| Live data | Optional MQTT feed | Fixed values without a live stream |
+| Theme | TeslaMate default | Dark with a theme switch |
 
-The demo data ends when the server process starts. A process builds new data after 6 hours.
+The demo car charges at 11 kW toward a 90% limit. The Live card and activity island show the time left. The server creates a new set of demo records after six hours.
 
 ## Run it locally
 
+For Docker, follow the [quick start](../README.md#quick-start). For source, run these commands at the repository root with Node.js 24 and Bun 1.4.3.
+
 ```bash
+bun install --frozen-lockfile
 DEMO_MODE=1 DISPLAY_TIME_ZONE=America/Phoenix bun run dev
 ```
 
-You need no database. Open http://localhost:3000.
+Open [Juniper](http://localhost:3000/cars/2) and use the car name to switch to Highland. The [car list](http://localhost:3000/api/cars.json) lets you check that the API works. The demo has no sign-in. Keep real credentials out of this server.
 
 ## Deploy your own demo on Vercel
 
 1. Import the repository in Vercel. Vercel detects Next.js and Bun.
-2. Set the environment variables for Production and Preview:
-
-   | Name | Value |
-   |---|---|
-   | `DEMO_MODE` | `1` |
-   | `DISPLAY_TIME_ZONE` | `America/Phoenix` |
-   | `SITE_URL` | Your domain, such as `https://mytesla.chele.bi` |
-   | `OPEN_ANALYTICS_URL`, `OPEN_ANALYTICS_KEY` | Optional, for Production only. Read [Analytics on the demo site](#analytics-on-the-demo-site). |
-
+2. Set `DEMO_MODE=1` and `DISPLAY_TIME_ZONE=America/Phoenix` for Production and Preview. Set `SITE_URL` to the URL of your demo server. For optional analytics in Production, see [Analytics on the demo site](#analytics-on-the-demo-site).
 3. Deploy. Each push to `main` deploys to production. Each push to another branch gets a preview URL.
 4. Add your domain in the project settings, and point a `CNAME` record at `cname.vercel-dns.com`.
 5. Set the `vercel.app` domain of the project to redirect to your domain with status 308. Then the site has one public address.
@@ -43,20 +45,23 @@ Do not set `DATABASE_URL` on a public deployment. Demo mode has no accounts, so 
 
 ## Update the landing page screenshots
 
-The images in `public/landing/` come from the demo pages at 1440 × 900 pixels, in light and dark. Take them from a local demo server, and hide the demo banner first.
+1. Run the local demo with synthetic data. Use the same car and time zone for both clients. Hide the `.demo-banner` element in the browser for the capture.
+2. Capture Overview at 1440 × 900 in both themes. Capture Battery, Stats and Places in dark mode. Wait for the car and map tiles to load.
+3. Update the five PNG files in `public/landing/` and their copies in `docs/images/screenshots/`. Update the [README](../README.md) and [gallery](screenshots.md) if the screen names change.
+4. For the native app, capture the iPhone simulator in portrait. Save the screens under `docs/images/screenshots/ios/`. The `phone-` files at the top level show the mobile browser. For the README pair, capture the web dashboard at 1120 × 988 and the iPhone in portrait. Save both themes as lossless WebP files.
+5. Refresh the link previews below. Check all captions and image descriptions against the new screens.
 
 ## Link previews and icons
 
-A shared link shows a 1200 × 630 preview image, the title, and the description. These files set it:
+The [Open Graph image](../src/app/opengraph-image.jpg) and [X card](../src/app/twitter-image.jpg) use the dark Overview. Both files measure 1200 × 630 pixels. Update the [Open Graph description](../src/app/opengraph-image.alt.txt) and [X description](../src/app/twitter-image.alt.txt) when the screen changes.
 
 | File | Use |
 |---|---|
-| `src/app/opengraph-image.jpg`, `twitter-image.jpg`, and their `.alt.txt` files | The preview image for Open Graph and the X card, under 100 KB, so WhatsApp shows it too |
-| `src/app/layout.tsx` | Title, description, Open Graph, X card, application name, and Apple web app settings |
-| `src/app/page.tsx` | The landing page title, the canonical link, and JSON-LD for a `SoftwareApplication` |
-| `src/app/icon.svg`, `favicon.ico`, `apple-icon.png` | The browser icons and the iPhone home screen icon |
-| `src/app/manifest.ts`, `public/icons/` | The web app manifest with 192, 512, and maskable icons |
-| `src/app/robots.ts`, `sitemap.ts` | In demo mode, search engines may index `/`. A normal install blocks them all. |
+| [Shared metadata](../src/lib/root-metadata.ts) | Title and description for both builds |
+| [Server page](../src/app/page.tsx) and [static page](../src/app/page.landing.tsx) | Page title, canonical link and structured data |
+| [Browser icon](../src/app/icon.svg), [favicon](../src/app/favicon.ico) and [Apple icon](../src/app/apple-icon.png) | Tabs and the iPhone home screen |
+| [Manifest](../src/app/manifest.ts) and [icons](../public/icons/) | Icons for the installed web app |
+| [Crawler rules](../src/app/robots.ts) and [site map](../src/app/sitemap.ts) | Index control on the server |
 
 `bun run brand:render` builds every image from the T mark in `src/lib/logo.ts` and the screenshot `public/landing/overview-dark.png`. It needs macOS, for `sips`, and Google Chrome. Run it again after a change to the logo or the screenshot.
 
@@ -66,25 +71,24 @@ Messaging apps keep a preview for days. After an image change, refresh the previ
 
 ## Analytics on the demo site
 
-The public demo counts visits with [Open Analytics](https://github.com/openlabs-so/openanalytics), on a self-hosted server. [Decision 0009](decisions/0009-demo-analytics.md) explains the limits.
+The static landing page has analytics off. A demo server can count visits with [Open Analytics](https://github.com/openlabs-so/openanalytics). [Decision 0009](decisions/0009-demo-analytics.md) explains the limits.
 
 1. Make a site in Open Analytics, and allow only your demo domain.
 2. Set `OPEN_ANALYTICS_URL` to the collector and `OPEN_ANALYTICS_KEY` to the public tracking key, for Production only.
 3. Deploy. The root layout then loads `oa.js` from the collector, with Do Not Track and Global Privacy Control respected. The landing page footer says that the site counts visits.
 
-The tracker counts each page view, also the tab changes in the dashboard. `src/lib/analytics.ts` holds the event names, because the reports and the funnels match on these strings:
+The tracker counts page views and tab changes. See [analytics.ts](../src/lib/analytics.ts) for the event names. The reports use these names and properties.
 
-| Event | Sent when | Property |
-|---|---|---|
-| `demo_open` | A visitor presses "Try the demo" | `place`: `header`, `hero`, or `cta` |
-| `install_open` | A visitor opens the install guide | `place`: `hero`, `self_host`, or `banner` |
-| `github_open` | A visitor opens the repository | `place`: `header` or `footer` |
-| `docs_open` | A visitor opens the docs | `place`: `nav` or `footer` |
-| `section_jump` | A visitor presses a section in the landing page navbar | `section` |
-| `landing_open` | A visitor goes from the demo back to the landing page | |
-| `outbound_click` | A visitor opens the license or TeslaMate | `host` |
-| `settings_change` | A visitor changes a setting in the demo | `setting` |
-| `theme_change` | A visitor presses the light and dark switch on the landing page | `theme` |
+| Event | Action and property |
+|---|---|
+| `demo_open` | Open the demo. `place` is `header`, `hero` or `cta`. |
+| `install_open` | Open the install guide. `place` is `hero`, `self_host` or `banner`. |
+| `github_open` | Open the repository. `place` is `header` or `footer`. |
+| `docs_open` | Open the docs. `place` is `nav` or `footer`. |
+| `section_jump` | Select a page section. `section` names the target. |
+| `landing_open` | Return to the landing page from the demo. |
+| `outbound_click` | Open the license or TeslaMate. `host` names the destination. |
+| `settings_change` | Change a preference. `setting` names the key. |
+| `theme_change` | Switch the landing page theme. `theme` names the choice. |
 
-A click sends an event through the `data-oa-event` attribute, with no extra code. Settings calls `trackEvent()`, because a change is not a click on a link. Without the tracker, `trackEvent()` does nothing.
-
+Links use the `data-oa-event` attribute. Settings calls `trackEvent()`. With analytics off, this function sends nothing.

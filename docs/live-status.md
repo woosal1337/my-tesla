@@ -1,6 +1,6 @@
 # Live status
 
-TeslaMate can send the current state of each car to an MQTT broker. My Tesla reads that feed and shows a Live card on the Overview. The feed is optional. Without it, the Live card does not show, and the rest of the app works the same.
+TeslaMate can send the current state of each car to an MQTT broker. The web dashboard shows the Live card on Overview. In the mobile app, open **Overview → Status**. See [both screens](screenshots.md). The feed is optional. Without it, the Live card does not show, and the rest of the app works the same.
 
 ## What the Live card shows
 
@@ -20,12 +20,12 @@ TeslaMate keeps most of these values only in MQTT. They are not in the database.
 
 ### Activity island
 
-Each car page shows a black pill at the top center, under the tab navigation, while the car drives, charges, or has a software update. It shows one activity at a time, in this order. A download or an install shows its progress as a ring. A tap on the pill opens the Overview. The pill follows the Live status setting. [Decision 0045](decisions/0045-an-activity-island-for-live-activities.md) explains the design.
+Each web page for a car shows a black pill at the top center, under the tab navigation, while the car drives, charges, or has a software update. It shows one activity at a time, in this order. A download or an install shows its progress as a ring. A tap on the pill opens the Overview. The pill follows the Live status setting. [Decision 0045](decisions/0045-an-activity-island-for-live-activities.md) explains the design.
 
-![The activity island under the tab navigation, with "Update ready" and the version 2026.32.6](images/screenshots/activity-island-dark.png)
+![The web activity island shows Charging and 2 h 30 min left under the tabs](images/screenshots/activity-island-dark.png)
 
 <p>
-  <img src="images/screenshots/phone-activity-island.png" alt="The activity island under the car name on a phone" width="390">
+  <img src="images/screenshots/phone-activity-island.png" alt="Charging time in the activity island under the car name in a mobile browser" width="390">
   <img src="images/screenshots/activity-island-update.png" alt="The activity island with &quot;Downloading update&quot;, 42%, and a progress ring around the icon" width="280">
 </p>
 

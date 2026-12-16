@@ -1,6 +1,6 @@
 # My Tesla architecture
 
-A Next.js App Router app that reads the TeslaMate PostgreSQL database on the server. TeslaMate logs the cars. teslamate-mcp gives chat access. This app gives the web view. The three parts share one database, and this app has read-only access to it.
+TeslaMate writes car data to PostgreSQL. The Next.js server reads it through a read-only role. It renders the web dashboard and supplies the [API](api.md#app-api) for the [Expo app](mobile.md) on iOS and Android.
 
 ## Modules and boundaries
 
@@ -23,10 +23,12 @@ A Next.js App Router app that reads the TeslaMate PostgreSQL database on the ser
 | `src/app/cars/[carId]/settings/` | The Settings page and its two server actions, `savePreferences` and `resetPreferences`. Each action parses the input again on the server. |
 | `src/lib/vehicle.ts`, `time-zone.ts` | Pure logic: place labels, efficiency, tab order, and the time zone check. No I/O, full test cover. |
 | `src/app/layout.tsx` | Inter, the viewport, and the splash. |
+| `src/app/layout.landing.tsx` and `src/app/page.landing.tsx` | The [static site](demo-site.md). The Cloudflare build exports only these page types. |
 | `src/app/loading.tsx` | The first-load T mark. The only route-level loading file. |
 | `src/app/cars/[carId]/layout.tsx` | The header, the car switcher, the tabs, the phone tab bar, the live refresh, and `CanonicalCarPath`, which puts the slug in the address of an id link. |
 | `src/app/cars/[carId]/page.tsx`, `drives/`, `charging/` | Overview, Drives, and Charging. Server components read through `src/lib/queries.ts`. Overview also shows the day strip for today. |
 | `src/app/cars/[carId]/battery/`, `stats/`, `places/` | The three insight tabs. Each one reads the `period` search parameter: 7 days, 30 days, 90 days, 1 year, or all. |
+| `src/app/cars/[carId]/stats/recap/` and `src/app/api/app/cars/[carId]/recap/` | The web and mobile recap. `src/lib/recap-data.ts` reads completed records in December. `src/lib/app/recap.ts` builds the story and badges. Both players use the controls and image positions in `shared/`. See [decision 0046](decisions/0046-december-recap.md). |
 | `src/app/cars/[carId]/stats/year/` | The year in review, linked from Stats: the Stats totals, the distance per month, the records, and the top places of one calendar year in the user's time zone. Reads the `year` search parameter and offers only the years with data. |
 | `src/app/cars/[carId]/timeline/` | One local day: the 24 h strip, the day totals, and the list of drives, charges, and parked times. Reads the `day` search parameter. |
 | `src/app/cars/[carId]/charging/[chargeId]/` | The charge page: the power curve by battery level, battery and power, voltage and current, and the place. |

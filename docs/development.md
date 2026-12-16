@@ -18,6 +18,7 @@
 git clone https://github.com/woosal1337/my-tesla.git
 cd my-tesla
 bun install --frozen-lockfile
+bun install --cwd mobile --frozen-lockfile
 python3 tools/quality.py hooks-install
 cp .env.example .env.local
 ```
@@ -38,7 +39,7 @@ Then point `DATABASE_URL` in `.env.local` at a database:
 | `bun run format` | Formats every file with Prettier |
 | `bun run seed:demo` | Fills the demo database. Read [Demo data](demo-data.md). |
 
-The gates also check the mobile app. Run `bun install --cwd mobile --frozen-lockfile` once after the clone. [Mobile app](mobile.md) gives the app commands.
+The gates also check the mobile app. See the [mobile build commands](mobile.md#run-on-a-simulator-or-a-phone).
 
 ## Use your own TeslaMate database
 

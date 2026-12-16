@@ -102,6 +102,8 @@ Set `BASE_URL` for another address. Add `webkit` or `chromium` to check one engi
 
 `.github/workflows/image.yml` builds the container image for `linux/amd64` and `linux/arm64` on each `v*` tag, and pushes it to GitHub Container Registry. A manual run on a branch pushes the tags `sha-<commit>` and `<branch>-test`, and it does not move `latest`. It needs `packages: write`. Its Docker actions also use full commit hashes: setup-qemu-action 4.4.0, setup-buildx-action 4.4.1, login-action 4.6.0, metadata-action 6.2.0, and build-push-action 7.4.0.
 
+The [Cloudflare workflow](../.github/workflows/deploy-cloudflare.yml) builds the static landing page on a push to `main`. After you change the screenshots, check both the [static page and the demo server](demo-site.md).
+
 Give CI only its required permissions.
 Pin third-party actions to full commit hashes and record their selected releases in the stack research.
 Read [GitHub's action security guide](https://docs.github.com/en/actions/reference/security/secure-use) for action pins.

@@ -1,31 +1,48 @@
 # Mobile app
 
-The `mobile/` folder holds the My Tesla app for iOS and Android. It is an Expo project. It reads the same My Tesla server as the browser and shows the car in the Tesla style of the dashboard. The server can also send push alerts to it. [Decision 0020](decisions/0020-mobile-app-and-push-alerts.md) explains the design.
+Build the iOS or Android app from the [v2.5.0 source](https://github.com/woosal1337/my-tesla/tree/v2.5.0/mobile). The [Expo config](../mobile/app.config.ts) sets the app version to **1.0.0**. The [web server](../package.json) has its own version, **2.5.0**. Use the same release tag for both to get the December recap.
+
+[Build the app](#run-on-a-simulator-or-a-phone) · [Pair a phone](#sign-in-to-a-real-server) · [Set up alerts](#push-alerts) · [Browse all screens](screenshots.md#mobile-app)
+
+<p align="center">
+  <img src="images/screenshots/ios/overview-dark.webp" width="32%" alt="Overview with the charge limit and the recap button">
+  <img src="images/screenshots/ios/drive.webp" width="32%" alt="A drive across Phoenix with a route map and a GPX export">
+  <img src="images/screenshots/ios/charge-insights.webp" width="32%" alt="Charging costs, energy added and fast charge curves">
+</p>
+
+The screenshots show synthetic data in the iPhone simulator. The app reads the [My Tesla API](api.md#app-api). The server reads TeslaMate and formats the numbers for your account.
 
 ## What the app does
 
-| Screen | Content |
+| Tab | What to open |
 |---|---|
-| Connect | "Scan the code" reads the QR code from Settings on the web, waits until the person allows the phone there, signs in, and opens its car. "Open the demo" connects to the public demo. The T-mark of the launch splash stays at the center of the screen with the title under it, and the two buttons sit at the bottom, in the lower half of the screen. |
-| Overview | The car on its stage with callouts for the battery and range, the lock and Sentry Mode, and the charge, under the car name with a chevron that switches the car. The car spans the width of the stage, and the T-mark shows in its place until the image loads. Quick actions open the Timeline, the Report, the year in review, and the car in Maps. A menu of rows with a short summary each opens Drives, Charging, Battery, Stats, Places, Location, Status, and Settings. The Location row and the quick action "Maps" show only when the card "Location" is on and the maps show in Settings. With the switch "Live status" off, the Status row shows no summary. Each value shows once: a summary gives a fact that the title and the callouts do not show, such as the battery health or the distance of the default period. A place name can show in more than one row, because the last drive, the last charge, and the parked car can share a place. On a wide screen (an iPad or an unfolded phone) the menu sits in a sidebar on the left and the car on the right. Status holds the Live card, the lock and Sentry Mode history, Today with a link to the Timeline and a key for the colors of the strip, the tire pressures with a slow-leak warning, where the tire with the warning shows in amber, and the car figures: the odometer, the outside and cabin temperature with the climate state, and the software. Location holds the place name or the address, since when the car is parked there, the map, the age of the position as in the title of the Overview, and "Open in Maps". Every map shows the card color with the breathing T-mark until its tiles load, and then fades in. The last drive and the last charge show in the summaries of the Drives and Charging rows, and the switch "Last drive and charge" in the Overview group of Settings hides them. A car switcher shows with more than one car. Its rows show the battery and the state of each other car. |
-| Drives | The trips by day, each day with its trip count and distance. A trip opens its route on a map with its start, stops, and end, and its legs. A drive opens its route on a map, its figures, its speed, power, elevation, and battery charts. A button under the trip line shares its GPX file. Timeline shows one day at a time. Each row shows its time range above the title. One row holds the date, "Today" on an earlier day, and a chevron for the day before and the day after. A swipe to the right opens the day before, and a swipe to the left opens the day after. On a day without a drive and a charge, a row links to the last day with one, and only the share of sleep or of offline time shows. A key under the hour strip names each color and the current time. Offline time is amber on the strip. Report shows a range (the last 7 or 30 days, this month, or this year) with its totals, routes, trips and charges. Two buttons under the totals share the drives and the charges as CSV. The Report draws a charge as the Charging list does. |
-| Charging | The charges by day, each day with the energy added, and each charge with AC or DC and the levels. A charge opens its figures, the cost with its source, the cost breakdown, the power curve, and the battery, power, voltage, and current charts. The place of the charge shows on a map. Two chevrons at the top of a charge open the older and the newer charge. Charging insights shows the cost per kWh, the DC curves, the charging time between battery levels, when the car charges, and the top charging places. |
-| Insights | Battery, Stats, and Places, the same panels as on the web, with the period of each. Places starts with a map of the visited and charging places, and has the countries, states, and cities, and the map of every road driven. A longest drive or a frequent route opens its drive. Stats opens the year in review. A value with a rule, such as the battery health, has an info symbol after its label, and a press explains it. Place names show above a route line, on the map of every road driven, the Report, a drive, and a trip. |
-| Settings | The theme of this phone (System, Light, or Dark, Dark at first), a preview of the units, the Settings of the web that change the app (units, date and time, numbers, charging cost, location with the maps and their theme, the default period of Insights, the car image and the last drive and charge of the Overview, and the cards of Status and Location), the alerts that this phone gets with a test alert, and the account with Sign out |
+| **Overview** | Switch cars by name. Check the charge level and range. Open **Status** for live values, lock history and tire pressures. **Location** shows the parked car when maps are on. |
+| **Drives** | Open a trip to see its stops. Select a drive for the route, charts and GPX file. Swipe between days in **Timeline**. **Report** combines trips and charges for a date range and exports CSV files. |
+| **Charging** | Compare daily energy totals. Open a session for the cost breakdown and power curve. **Charging insights** compares AC and DC use, rates and time to charge. |
+| **Insights** | Choose **Battery** for capacity estimates. **Stats** includes energy use and **Year in review**. **Places** shows visits, frequent routes and roads traveled. |
+| **Settings** | Set the theme on this phone. Change units and map options for your account. Choose alerts for this device or sign out. |
 
-The server formats every value with the Settings of the person who signs in: units, number style, date and clock format, currency, time zone, place names, and the Overview cards. Change them in the Settings tab or on the web. Both change the same Settings. The phone keeps the car list, the last Settings, and the theme, so the Settings tab opens at once and without a network. Read [API](api.md#app-api).
+### December recap
 
-Every list refreshes when you pull it down. When a refresh fails, the screen keeps the old values and shows a notice above them. With the MQTT feed, the Overview and a charge refresh within a few seconds of a change in the car, through the change stream of the web, and every 30 s while they are on screen. A value in green, amber, or red explains itself when you press it.
+From December 1 through 31, open **Overview** and tap the recap button. It shows the current year in your account time zone. Select a different car on Overview to see its own story.
 
-The app follows the text size of the phone. From the text size XXXL up to the largest accessibility size, it uses a large text layout: a row of Drives, Charging, and the Report shows the time on one line, then the title, then the values. The figures stand in one column, the quick actions of the Overview in two, and the note of a card goes under its title. Text stops growing at 2 times its size, the large titles at 1.2 times, and the labels of a segmented control and of the hour strip at 1.2 times. A long press on a segment shows its label in large. Read [decision 0042](decisions/0042-large-text-layout.md).
+- Swipe or use the arrows to change chapters. Tap **Pause** to stay on one. With reduced motion on, chapters wait for you.
+- Tap **View summary** for monthly totals and 18 badges. Select a badge to check its goal and your progress.
+- For past years or outside December, use **Overview → Year** or **Insights → Stats → Year in review**.
 
-On an iPad and on another wide screen, every screen except the Overview keeps its content in a column of 672 pt in the middle, in portrait and in landscape. The maps stay edge to edge. The Overview uses the width for its sidebar and the car. Read [decision 0043](decisions/0043-a-readable-column-on-wide-screens.md).
+[See the story on web and iPhone](screenshots.md#december-recap) · [Read the calculation rules](decisions/0046-december-recap.md)
+
+### Data and display
+
+The phone keeps the car list and your last settings. If a refresh fails, the screen keeps the old values and shows a notice. Pull down to try again. With the [MQTT feed](live-status.md) on, Overview and an open charge also refresh when the car changes.
+
+Large text moves row details and figures onto separate lines. On wide screens, Overview places the menu beside the car. Other screens center the main content. See [large text](decisions/0042-large-text-layout.md) and [wide screens](decisions/0043-a-readable-column-on-wide-screens.md).
 
 ## Tools
 
 | Tool | Version | Use |
 |---|---|---|
-| Expo SDK | 58 (React Native 0.88, React 19.3) | The app runtime, from `mobile/package.json` |
+| Expo SDK | 58 (React Native 0.88, React 19.3) | [App runtime](../mobile/package.json) |
 | Bun | 1.4.3 | Installs the packages and runs the tests |
 | EAS CLI | 25 or newer | Cloud builds, push credentials, store uploads |
 | Xcode | 27 or newer | Local iOS builds and the iOS Simulator |
@@ -60,7 +77,7 @@ The root quality gates also lint and type-check `mobile/`, so the commit hook ne
    APP_VARIANT=development bun run start
    ```
 
-3. In the app, open the demo, or pair it with your server.
+3. [Pair your phone](#sign-in-to-a-real-server) or [use a local demo server](#use-a-local-server).
 
 On the Android emulator, `localhost` is the emulator itself. Run `adb reverse tcp:3000 tcp:3000` so that a server address with `localhost` reaches your computer, and run it again after `adb` restarts: Maestro restarts it. A pairing code also opens from the command line, which helps on a simulator without a camera: `xcrun simctl openurl booted "mytesla-dev://connect?…"` on iOS, or `adb shell am start -a android.intent.action.VIEW -d "mytesla-dev://connect?…"` on Android, with the query of the QR code.
 
@@ -68,28 +85,27 @@ On the Android emulator, `localhost` is the emulator itself. Run `adb reverse tc
 
 ### Use a local server
 
-Start the dashboard with demo data on all network interfaces:
+**For your own car**, follow the [pairing steps](#sign-in-to-a-real-server). The Connect screen reads the server address from the QR code. Use an HTTPS address the phone can reach.
 
-```bash
-DEMO_MODE=1 ALLOWED_DEV_ORIGINS=my-laptop.local bun run dev -- -H 0.0.0.0
-```
+**For a demo build**, the public [project site](https://mytesla.chele.bi) serves a static landing page. It has no car list at `/api/cars.json`. The **Open the demo** button needs that endpoint.
 
-In the app, type `http://my-laptop.local:3000`. The iOS Simulator also reaches `http://localhost:3000`, and the Android emulator reaches `http://10.0.2.2:3000`. Use `https` for every server outside your own network.
+1. [Start the demo server](demo-site.md#run-it-locally) on your computer.
+2. For a local build only, set `demoUrl` in [connect.tsx](../mobile/src/app/connect.tsx) to the local demo address. Use `http://localhost:3000` for the iOS Simulator. On Android, run `adb reverse tcp:3000 tcp:3000` before you use that address.
+3. Reload the development app or rebuild it. Select **Open the demo**.
+4. Restore `demoUrl` before you share a build or commit changes.
 
 ## Sign in to a real server
 
-The phone signs in as a person, from Settings on the web. It never sees the password.
+Pair the phone from your account on the web. The phone gets its own token and never needs your password.
 
 1. Set `SITE_URL` on the server to the address that the phone uses. Without it, the code holds the address that the browser uses.
-2. On the web, sign in, open Settings for a car, then **Mobile app**, and press **Pair a phone**.
-3. In the app, press **Scan the code**. The camera app of the phone also opens the code: the app then shows the server address and waits for **Connect**.
-4. The web page asks whether to allow the phone, with its name, its system, and its address. Press **Allow**. The app opens the car of the code.
+2. Sign in on the web. Open **Settings → Mobile app → Pair a phone** for your car.
+3. Tap **Scan the code** in the app and scan the QR code. If you use the phone camera instead, check the server address and tap **Connect**.
+4. Check the phone details on the web. Select **Allow** to open the selected car on your phone.
 
 The code holds the server address, the car, and a single-use code that lasts 90 seconds, and the page shows a new one every minute. The phone gets its own token. The app keeps it in the Keychain or the Android Keystore through `expo-secure-store`, for this device only, and sends it as `Authorization: Bearer`. It lasts 90 days after its last use. **Account** on the web lists the phone and signs it out. The app then shows the Connect screen again. **Sign out** in the Settings tab of the app also ends the token on the server. Both ways remove the stored car list, the Settings, the alert choices, and the last shared export from the phone, so a new pairing starts with no alerts. [Decision 0023](decisions/0023-native-accounts.md) explains the design.
 
 iOS keeps the Keychain entries of an app when a person deletes the app. Android removes the Keystore entries, and Android Auto Backup does not hold them. So at the first start of a new install, the app deletes the server address, the phone token, the chosen car, and the alert choices of the earlier install, and shows the Connect screen. An app update keeps the connection. The app cannot run when a person deletes it, so the token stays valid on the server until **Account** on the web signs the phone out, or for 90 days after its last use. Sign out in the Settings tab before you delete the app. [Decision 0040](decisions/0040-a-new-install-starts-signed-out.md) explains the rule.
-
-"Open the demo" connects to the public demo, which needs no account.
 
 ## Push alerts
 
@@ -148,17 +164,18 @@ A store build connects to any server through the pairing code, so one build serv
 
 ## Code layout
 
-`mobile/AGENTS.md` describes each folder and the rules for the code. The main parts:
+See the [mobile project guide](../mobile/AGENTS.md) for the full folder structure.
 
 | Path | Content |
 |---|---|
-| `mobile/app.config.ts` | The app name, the IDs, the icons, the splash, and the plugins. `APP_VARIANT` and `EAS_PROJECT_ID` come from the environment. |
-| `mobile/eas.json` | The build profiles: `development`, `development-simulator`, `preview`, and `production` |
-| `mobile/src/app/` | The Expo Router routes: the root stack with Connect, and the five tabs with a stack each |
-| `mobile/src/screens/` | The drive, trip, and charge screens, which more than one tab shows |
-| `mobile/src/components/` | The shared components: text, panels, stats, rows, the segmented control, the chart, and the dashboard parts |
-| `mobile/src/api/` | The request with the phone token, the shape check of each answer, and one query hook for each endpoint. A 401 signs the phone out. |
-| `src/lib/app/contract.ts` | The types of every answer, shared by the server and the app |
+| [Expo config](../mobile/app.config.ts) | The app name, the IDs, the icons, the splash, and the plugins. `APP_VARIANT` and `EAS_PROJECT_ID` come from the environment. |
+| [EAS profiles](../mobile/eas.json) | Build profiles for development, the iOS simulator, preview and production |
+| [Routes](../mobile/src/app/) | The Expo Router routes: the root stack with Connect, and the five tabs with a stack each |
+| [Screens](../mobile/src/screens/) | The drive, trip, and charge screens, which more than one tab shows |
+| [Components](../mobile/src/components/) | The shared components: text, panels, stats, rows, the segmented control, the chart, and the dashboard parts |
+| [Mobile API](../mobile/src/api/) | The request with the phone token, the shape check of each answer, and one query hook for each endpoint. A 401 signs the phone out. |
+| [Server types](../src/lib/app/contract.ts) | The types of every answer, shared by the server and the app |
+| [Story controls](../shared/recap-story.ts) and [image layout](../shared/recap-photos.ts) | Both players use the same chapters and car image positions. |
 
 ## Rules
 

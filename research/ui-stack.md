@@ -232,3 +232,9 @@ Open a full-screen dialog to keep keyboard focus in the story. Keep Close in rea
 Give each control at least 48 CSS pixels. Support arrow keys and separate buttons for drivers who cannot swipe. Keep automatic updates out of the live region. A hold stops playback. The Pause button keeps it off after release. Switch to manual steps for reduced motion. See the [WAI carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/) and [WCAG 2.2 Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html).
 
 Use [Next.js Image](https://nextjs.org/docs/app/api-reference/components/image) with `unoptimized` and a direct Tesla URL. This keeps the original transparent PNG. Measure the space in the story and fit the complete car with a single scale factor. Display one ready image at a time to prevent double outlines. Do not move or warp the pictures. See [Apple Images](https://developer.apple.com/design/human-interface-guidelines/images) and [WCAG Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).
+
+## Web framework update (2026-12-16)
+
+Use Next.js 16.4.5 for the [security fixes](https://github.com/vercel/next.js/releases/tag/v16.4.5). Keep [partial prefetching](https://nextjs.org/docs/app/api-reference/config/next-config-js/partialPrefetching) off to keep the existing behavior of links. The recap still waits for a tap before it requests the story. Check both the server build and the [static export](https://nextjs.org/docs/app/guides/static-exports).
+
+Keep Pause and the separate controls for each direction. Check the story with reduced motion on. See [Apple Motion](https://developer.apple.com/design/human-interface-guidelines/motion), [Material accessible design](https://m3.material.io/foundations/accessible-design/overview) and [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide).

@@ -12,6 +12,10 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Vers
 - Pause the story or open **View summary** for monthly totals and 18 badges. Each badge shows its rule and your progress. A badge you earned shows the first date you met its goal.
 - The story uses up to three views of your car from Tesla. It keeps the proportions of each image. If you hide the car on Overview, the recap hides it too.
 
+### Security
+
+- Update Next.js to [16.4.5](https://github.com/vercel/next.js/releases/tag/v16.4.5) for fixes to image handling and caching. This update also includes the fixes from [16.4.1](https://github.com/vercel/next.js/releases/tag/v16.4.1).
+
 ### Changed
 
 - The public landing page now runs as a static site on Cloudflare. The dashboard still runs on the My Tesla server.

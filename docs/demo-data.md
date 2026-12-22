@@ -5,7 +5,7 @@ The demo data covers 60 days for two cars, "Juniper" and "Highland", around Phoe
 There are two ways to use it:
 
 | Way | Command | When |
-|---|---|---|
+| --- | --- | --- |
 | Built-in | `DEMO_MODE=1 bun run dev` | The fastest start. No database. Read [Demo site](demo-site.md). |
 | PostgreSQL | The steps below | To test the real database driver against the TeslaMate schema |
 
@@ -57,7 +57,7 @@ DEMO_DATABASE_URL=postgresql://demo_owner:$DEMO_OWNER_PASSWORD@127.0.0.1:5439/te
 The seed tool deletes the old demo rows, then writes new ones. It refuses every database that is not `teslamate_demo` on a local host, so it cannot write to a real TeslaMate database.
 
 | Variable | Default | Effect |
-|---|---|---|
+| --- | --- | --- |
 | `DEMO_DATABASE_URL` | None | The demo database. The tool needs the owner role, because it writes. |
 | `DEMO_DAYS` | `60` | The number of days to generate |
 

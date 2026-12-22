@@ -5,7 +5,7 @@ TeslaMate writes car data to PostgreSQL. The Next.js server reads it through a r
 ## Modules and boundaries
 
 | Boundary | Responsibility |
-|---|---|
+| --- | --- |
 | `src/lib/database-config.ts` | Reads and checks `DATABASE_URL`, `STATEMENT_TIMEOUT_MS`, and `DATABASE_POOL_MAX`. Refuses privileged users. |
 | `src/lib/database.ts` | One lazy `postgres` client. Read-only sessions with a statement timeout. Server only. |
 | `src/lib/health.ts` | Turns one database ping into a health result, with a timeout. No I/O of its own. |

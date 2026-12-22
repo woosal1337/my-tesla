@@ -16,7 +16,7 @@ Which theme, components, and motion tools give a dashboard that feels like the o
 ## Tesla tokens
 
 | Token | Value | Use here |
-|---|---|---|
+| --- | --- | --- |
 | Carbon Dark | `#171A20` | Text in the light theme, and the base for the dark surfaces |
 | Electric Blue | `#3E6AE1` | The primary action only |
 | Graphite, Pewter, Silver Fog | `#393C41`, `#5C5E62`, `#8E8E8E` | Secondary, muted, and subtle text |
@@ -31,7 +31,7 @@ Universal Sans is Tesla's own typeface and has no public licence. Inter is the n
 ## Selected libraries
 
 | Need | Selection | Index tier | Version |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Components | shadcn/ui on Base UI, the shadcn 4 default | S | shadcn 4.21.0, `@base-ui/react` 1.8.0 |
 | Class merging | `cn` by shadcn, added by the shadcn CLI | Not listed | 0.4.0 |
 | Screen transitions | React `ViewTransition`, built into the Next.js App Router | Not a package | Next.js 16.3.8 |
@@ -173,7 +173,7 @@ Sources: [Apple HIG: Live Activities](https://developer.apple.com/design/human-i
 ## Rejected
 
 | Option | Reason |
-|---|---|
+| --- | --- |
 | Aceternity UI, Magic UI, React Bits | Marketing effects. The Tesla style forbids decoration. |
 | Tremor | A second design language on top of shadcn/ui |
 | MUI, Ant Design, Mantine | Heavy, with their own visual language |
@@ -190,14 +190,14 @@ Local production build against a TeslaMate database through an SSH tunnel, 2026-
 
 ## Open
 
-2. `/cars/9` answers 200 with the not-found page, because the root `loading.tsx` starts the stream before `notFound()` runs.
+1. `/cars/9` answers 200 with the not-found page, because the root `loading.tsx` starts the stream before `notFound()` runs.
 
 ## Car renders
 
 Checked on 2026-10-01. Tesla's compositor draws a car from option codes: `https://static-assets.tesla.com/configurator/compositor`, and `https://static-assets.tesla.com/v1/compositor/` for the older cars. TeslaMate stores the model, exterior color, wheel type, trim badging, and marketing name, not the option codes. `src/lib/car-image.ts` maps those fields to codes with the verified tables of [tn9design/tesla-vehicle-config-decoder](https://github.com/tn9design/tesla-vehicle-config-decoder).
 
 | Car | TeslaMate fields | Codes |
-|---|---|---|
+| --- | --- | --- |
 | A 2025 Model Y | Y, StealthGrey, Aperture18, badge 50 | `$MTY61,$PN01,$WY18P,$IBB3` |
 
 1. The color and the wheel type pick the generation. Aperture, Photon, Crossflow, Helix, and Arachnid are the 2025 Model Y. Gemini, Apollo, Induction, and Uberturbine are the 2020-2024 Model Y on `v1/compositor`. Pinwheel, Stiletto, Sport, and the 20 inch Uberturbine are the 2017-2023 Model 3 on `v1/compositor`, with a paint and a wheel code only. Photon, Glider, Nova, Helix 19, Prismata, and Warp are the 2024 Model 3.
@@ -212,7 +212,6 @@ Checked on 2026-10-01. Tesla's compositor draws a car from option codes: `https:
 10. The 138 addresses that the table makes for these names were loaded: 136 gave a render. Marine Blue with the 18 inch wheels gives HTTP 412, and Tesla does not sell it.
 11. `v1/compositor` answers 200 with a black shape for a color that it does not know, such as `PN01` on a Model S. Checked on 2026-10-18: Model S, Model X, and the Cybertruck have tables too, and [Car images](car-images.md) lists every model, color, and wheel with its source and result.
 
-
 ## CARTO basemaps key
 
 Checked on 2026-10-18. CARTO asks for a free key on its basemaps: a raster tile without a key shows "API KEY REQUIRED", and the vector styles and tiles that My Tesla uses still answer without one, but CARTO says the vector maps come next. The key goes in the `key` query parameter of every style, tile, glyph, and sprite request under `basemaps.cartocdn.com`. Keys registered before 23 September 2026 work as they are until 30 November 2026. The free tier allows 5 million requests a month for non-commercial use.
@@ -223,6 +222,7 @@ Checked on 2026-10-18. CARTO asks for a free key on its basemaps: a raster tile 
 4. **Checked.** With a placeholder key, every CARTO request of the Places page (style, sprites, tile list, tiles, and glyphs) carried it, and CARTO still answered 200, so an unknown key is not refused yet. The maps of the app drew on iOS and Android with the key set.
 
 Sources: [CARTO: request an API key for basemaps](https://www.carto.com/basemaps/apikey/), [CARTO basemaps docs](https://docs.carto.com/carto-for-developers/basemaps), [MapLibre GL JS `transformRequest`](https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/MapOptions/#transformrequest), [Home Assistant report of the key message, August 2026](https://community.home-assistant.io/t/carto-com-maps-requires-an-api-key/1022703).
+
 ## December recap on Overview (2026-12-16)
 
 Use one link with the action and year in its name. Keep the Year report in its usual place. Turn off prefetch on the [Next.js Link](https://nextjs.org/docs/app/api-reference/components/link) so Overview does not start the annual queries.

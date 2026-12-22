@@ -9,7 +9,7 @@ Which navigation, components, charts, and maps give a native iOS and Android app
 ## Navigation
 
 | Topic | Decision | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Tabs | Five native tabs: Overview, Drives, Charging, Insights, Settings | Apple asks for the minimum number of tabs and, in general, three to five on iPhone. Material 3 and the Android navigation bar allow three to five destinations, and Android native tabs allow at most five. Battery, Stats, and Places already share one period control on the web, so they form Insights. |
 | Settings | A tab, not a modal | Settings now changes the web Settings, with a picker for each choice. A tab keeps that stack of screens, and the gear button on Overview is gone. Five is the limit, so a new destination needs a decision record. |
 | Choice lists | A pushed screen with one row for each option and a check mark on the chosen one. It stays open after a choice. | The Settings pattern of iOS: the check mark moves at once, and Back returns. A choice saves at once, with the old value back when the server refuses it. |
@@ -47,7 +47,7 @@ Which navigation, components, charts, and maps give a native iOS and Android app
 ## Components
 
 | Topic | Decision | Source |
-|---|---|---|
+| --- | --- | --- |
 | Pressables | `Pressable`, with `accessibilityRole`, an explicit `accessibilityLabel`, and `accessibilityState` for disabled, busy, and selected | React Native docs recommend Pressable over the Touchable components. A busy button replaces its text with a spinner, so the label must stay on the Pressable. |
 | Screen reader label of a list row and a day heading | The server writes the label: `label` of each row of Drives, Charging, the Report, and the Timeline, of each trip step, and of each day section. `spokenLabel()` joins the visible texts in the visible order with ", ", writes each unit after a number in full words ("18 min" becomes "18 minutes", "134 Wh/km" becomes "134 watt-hours per kilometer"), and says "→", "–", and "·" as "to" and a comma. `ListRow` takes the server label, and with an older server joins the short texts with the duration. The day heading is one element: its `View` has `accessible`, the role `header`, and the label, and its `Text` has no role. [Decision 0039](../docs/decisions/0039-screen-reader-labels-from-the-server.md) | WCAG 2.2 rule 2.5.3 Label in Name: the name holds the visible text, punctuation does not count, and the label text goes first. WCAG 2.2 rule 3.1.4 Abbreviations: "User agents that speak the text can use the expanded form to announce the abbreviation." WCAG 2.2 rules 4.1.2 and 1.3.1: the heading role. Apple VoiceOver evaluation criteria: "All controls should have concise, accurate labels", and a user moves to each element "without skipping items or looping back to the same item repeatedly." WWDC19 session 254: no element type and no redundant words in a label. Android content labels: short labels without the type or the state. Material 3 and Apple give no rule about the short form of a unit. React Native accessibility: without `accessibilityLabel`, the label of an `accessible` view joins its `Text` children. In `RCTParagraphComponentView.mm` of React Native 0.88, a `Text` returns `NO` for `isAccessibilityElement` and gives one element in `accessibilityElements`, so the accessibility tree lists a heading text two times with the same bounds. |
 | Touch targets | 48 pt high buttons, rows, and text links, 44 pt icon buttons. The control gets the size in its layout with `minHeight` and `minWidth`. `hitSlop` adds touch area that the view hierarchy does not show, so no new control gets its size from it. The segmented control is the one exception (the row "Compact segmented control"). | Apple: 44 × 44 pt. Material 3: 48 × 48 dp. Android Accessibility Help: 48 × 48 dp, with 8 dp between targets. WCAG 2.2 rule 2.5.8: at least 24 px, and rule 2.5.5: 44 px. A layout size works on iOS and Android, and the view hierarchy shows it. The React Native 0.88 docs of `hitSlop` say: "The touch area never extends past the parent view bounds". Until 2026-11-17, this row gave that sentence as a fact. The bundled React Native 0.88 does otherwise. `getContentBounds` in `YogaLayoutableShadowNode.cpp` adds the `hitSlop` of a child to the content bounds of its parent, so the parent gets an overflow inset. `betterHitTest` in `RCTViewComponentView.mm` returns `nil` for an outside point only when the view clips or has no overflow inset. `TouchTargetHelper.kt` reads the same inset on Android. So `hitSlop` reaches past the parent unless an ancestor clips. Taps on the simulator confirm it on iOS (the row "Compact segmented control"). |
@@ -93,7 +93,7 @@ Which navigation, components, charts, and maps give a native iOS and Android app
 ## Live updates
 
 | Topic | Decision | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Change signal | The Overview and a charge read `/api/cars/{carId}/live`, the server-sent event stream of the web, through `expo/fetch` with the phone token, and refetch their query on an `event: change`, at most once every 2 s. | React Native has no `EventSource`, and a library would add a dependency for a few lines. SDK 58 installs `expo/fetch` as the global fetch with a streaming body on iOS and Android, and Hermes gives `TextDecoder`. The stream sends only "something changed", never a value, so the answer still comes from the formatted app API. |
 | Life cycle | The stream runs only while the screen is focused and the app is active, reconnects after 5 s, and stops for good on 204 (no MQTT feed), 401, 403, or 404. | A hidden tab or a phone in the pocket should hold no connection. The 30 s poll stays as the fallback when the stream is closed. |
 
@@ -102,7 +102,7 @@ Which navigation, components, charts, and maps give a native iOS and Android app
 A small `react-native-svg` chart (SDK 58 bundles 15.16.0), not a chart library.
 
 | Option | Why not |
-|---|---|
+| --- | --- |
 | victory-native 42 | It needs Skia, which adds about 6 MB on iOS and 4 MB on Android. It also computes its own ticks, while the server already gives the ticks and labels in the user's format. |
 | react-native-gifted-charts 1.4 | One view per point, and an open issue reports slow rendering at 300 points. |
 | @wuba/react-native-echarts | A large JavaScript bundle |
@@ -114,7 +114,7 @@ A `shares` block draws each bar as a part of the whole, and the first number of 
 Since 2026-11-16, `buildChart` on the server and `Chart` and `Heatmap` in the app follow these rules:
 
 | Topic | Rule | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Count axis | The axis mode `count` steps by 1, 2, or 5 times a power of ten, never below 1, with at most five intervals from zero. Battery "Charge start and end levels" uses it. | A count has no half. Before, the axis showed 2.5 and 7.5. Apple asks to "Prefer familiar sequences of values in the tick and grid-line labels for an axis". |
 | Bar labels | A bar chart labels every n-th bar from the first bar. n is the larger of ceil(bars / 5) and the number of bars that the widest label needs with the 8 pt tick gap. Ten level buckets show 0%, 20%, 40%, 60%, and 80%. Five month bars show the first, the third, and the fifth month. | Equal gaps. Before, the labels showed 0%, 20%, 50%, 70%, and 90%. A month label such as `Sep 2026` is about 50 pt wide, and five month bars have about 52 pt each, so five labels touched. |
 | Tick gap | The server keeps at least 8 pt between two labels of the horizontal axis. It measures each label against a model of the 390 pt phone: a plot of 262 pt with one value axis and 230 pt with two, and 6.5 pt for each character of an 11 pt label. Day ticks at irregular dates drop a label that comes closer than 8 pt to the label before it. Clock and number ticks keep every n-th tick with the smallest n that fits, so their gaps stay equal. | In Battery "Capacity", the labels `17 Oct` and `22 Oct` touched. Apple asks to tailor the grid lines and labels to the use of a chart: too many overwhelm, and too few make a value hard to estimate. A wider screen, such as an iPad, shows fewer labels than it can hold. |
@@ -135,7 +135,7 @@ The web keeps solid lines and draws no heatmap key. An older server sends no `ca
 ## Maps
 
 | Topic | Decision | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Engine | `@maplibre/maplibre-react-native` 11.5.0 with the CARTO Positron and Dark Matter styles | The engine and the styles of the web, so the maps look the same. Only CARTO sees the tile requests. `expo-maps` and `react-native-maps` would send them to Apple or Google, and Android would need a Google key. Version 11 runs on the new architecture only and has an Expo config plugin. Checked on React Native 0.88 in a development build on the iOS 27 simulator on 2026-10-18. |
 | Layout | Edge to edge, square corners, outside the cards. A drive and a trip open with the map under the navigation bar. Height: 46% of the screen for a route, Places, and Location, 38% for the place of a charge, between 260 and 560 pt. Location shows the place name and the parked time above its map, and the age of the position and "Open in Maps" under it. Since 2026-11-16, the map of Location has 46%. | Apple's layout guidance asks to extend visual content to the edges of the display and keep controls in the safe area. The attribution button keeps the screen margin. A map in a card looked like a thumbnail. |
 | Gestures | No pan, rotate, or tilt inside a scrolling screen. Pinch and double tap zoom. | One finger always scrolls the screen, as the cooperative gestures of the web do. Pinch zoom zooms at the fingers, so it separates the dots of one city. Apple says "In general, make your map interactive". Decided on 2026-11-16 and not built yet: a press on the map of Places, the Report, a drive, a trip, and "Every road driven" opens the same map on its own screen of the same tab stack. One finger pans there, and the native back button closes it. The screen reads its data again from the same query hook, so no coordinate goes through a route parameter. The stack turns `fullScreenGestureEnabled` off for it, as for the Timeline, because the full-screen back swipe of iOS 26 and later takes the pan. Apple also asks to cluster overlapping points, which is an option for the place dots there. Rejected: a modal for the full-screen map, because it hides the tab bar and needs its own close button. |
@@ -147,7 +147,7 @@ The web keeps solid lines and draws no heatmap key. An older server sends no `ca
 ## Package versions
 
 | Package | Version | Note |
-|---|---|---|
+| --- | --- | --- |
 | expo | 58.0.14 | |
 | expo-router | 58.0.23 | Native tabs from `expo-router/native-tabs` |
 | expo-symbols | 58.0.4 | Android tab icons need it. It is an optional peer of expo-router. |
@@ -210,6 +210,7 @@ The web keeps solid lines and draws no heatmap key. An older server sends no `ca
 - [WCAG 2.2 Understanding 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), [Apple HIG: accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [color](https://developer.apple.com/design/human-interface-guidelines/color), [SwiftUI `ContentUnavailableView`](https://developer.apple.com/documentation/swiftui/contentunavailableview), [Android: make apps more accessible](https://developer.android.com/guide/topics/ui/accessibility/apps), read on 2026-11-17 for the empty state of a panel
 - [WCAG 2.2 Understanding 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [Apple HIG: accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) (change log 2025-06-09), [color](https://developer.apple.com/design/human-interface-guidelines/color) (change log 2025-12-16), [Android: make apps more accessible](https://developer.android.com/guide/topics/ui/accessibility/apps), read on 2026-11-17 for the contrast of the tones
 - [React Native View `hitSlop`](https://reactnative.dev/docs/view#hitslop) (version 0.88), [Apple HIG: buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), [accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls), [WCAG 2.2 Understanding 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [2.5.5 Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html), and the bundled files `mobile/node_modules/react-native/ReactCommon/react/renderer/components/view/YogaLayoutableShadowNode.cpp`, `mobile/node_modules/react-native/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm`, and `mobile/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/TouchTargetHelper.kt`, read on 2026-11-17 for the target of the compact segmented control
+
 ## December recap on Overview (2026-12-16)
 
 Use an [Expo Router full-screen modal](https://docs.expo.dev/router/advanced/modals/) to keep the tab bar out of the story. Give Close a fixed place. Keep the summary in this view so Back can return to the same chapter. See [Apple Modality](https://developer.apple.com/design/human-interface-guidelines/modality) and [Material 3 Dialogs](https://m3.material.io/components/dialogs/guidelines).

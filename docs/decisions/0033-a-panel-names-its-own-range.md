@@ -14,7 +14,7 @@ The UI pass of 2026-10-23 found two faults with the period on the web and in the
 Each query of the four insight pages was checked against the period:
 
 | Page | Panel | Range | State before |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Charging insights | Charging time | The last 730 days | Fault: only a small note |
 | Stats | Software | The newest 12 updates | Fault: no note |
 | Places | Every road driven | All records | Correct: the title says "Every", and the note says "All records" |

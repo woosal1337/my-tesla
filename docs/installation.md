@@ -13,7 +13,7 @@ Pick one of the methods below. All of them use the same [environment variables](
 The image is `ghcr.io/woosal1337/my-tesla`. The [image workflow](../.github/workflows/image.yml) builds it for `linux/amd64` and `linux/arm64` on each version tag.
 
 | Tag | Meaning |
-|---|---|
+| --- | --- |
 | `latest` | The newest release |
 | `2.5.0` | The [2.5.0 release](https://github.com/woosal1337/my-tesla/releases/tag/v2.5.0) |
 | `2.5` | The newest patch of the 2.5 release |

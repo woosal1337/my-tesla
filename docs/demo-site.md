@@ -3,7 +3,7 @@
 The [public site](https://mytesla.chele.bi) shows the static landing page. To use the dashboard with synthetic data, [run the local demo](#run-it-locally). You can also [browse the screenshots](screenshots.md) without a server.
 
 | Build | What it serves |
-|---|---|
+| --- | --- |
 | `STATIC_LANDING=1` at build time | The public page and image files. The [Cloudflare workflow](../.github/workflows/deploy-cloudflare.yml) deploys this build from `main`. It redirects `/cars/*` to `/`. |
 | `DEMO_MODE=1` on the Next.js server | The dashboard and the mobile API with two demo cars. [Decision 0006](decisions/0006-built-in-demo-database.md) explains the database. |
 
@@ -12,7 +12,7 @@ The static page has no API for **Open the demo** in the app. For a simulator, se
 ## What demo mode changes
 
 | Part | Normal install | Demo mode |
-|---|---|---|
+| --- | --- | --- |
 | Data | TeslaMate on PostgreSQL | 60 days of records in PGlite |
 | Home page | The selected car | The landing page |
 | Settings | A file on the server for each account | A cookie in the browser |
@@ -56,7 +56,7 @@ Do not set `DATABASE_URL` on a public deployment. Demo mode has no accounts, so 
 The [Open Graph image](../src/app/opengraph-image.jpg) and [X card](../src/app/twitter-image.jpg) use the dark Overview. Both files measure 1200 × 630 pixels. Update the [Open Graph description](../src/app/opengraph-image.alt.txt) and [X description](../src/app/twitter-image.alt.txt) when the screen changes.
 
 | File | Use |
-|---|---|
+| --- | --- |
 | [Shared metadata](../src/lib/root-metadata.ts) | Title and description for both builds |
 | [Server page](../src/app/page.tsx) and [static page](../src/app/page.landing.tsx) | Page title, canonical link and structured data |
 | [Browser icon](../src/app/icon.svg), [favicon](../src/app/favicon.ico) and [Apple icon](../src/app/apple-icon.png) | Tabs and the iPhone home screen |
@@ -80,7 +80,7 @@ The static landing page has analytics off. A demo server can count visits with [
 The tracker counts page views and tab changes. See [analytics.ts](../src/lib/analytics.ts) for the event names. The reports use these names and properties.
 
 | Event | Action and property |
-|---|---|
+| --- | --- |
 | `demo_open` | Open the demo. `place` is `header`, `hero` or `cta`. |
 | `install_open` | Open the install guide. `place` is `hero`, `self_host` or `banner`. |
 | `github_open` | Open the repository. `place` is `header` or `footer`. |

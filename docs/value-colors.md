@@ -3,7 +3,7 @@
 Some values on the dashboard have a color and a tooltip.
 
 | Color | Meaning |
-|---|---|
+| --- | --- |
 | Green | Better than usual |
 | Default | A usual value |
 | Amber | A warning about the value |
@@ -14,7 +14,7 @@ Move the pointer over a value with a dotted underline, or tap it on a phone. The
 ## The rules
 
 | Value | Pages | Green | Default | Red |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Consumption | Drives, a drive, Stats, Report, a trip | 3% or more under the rated value | Up to 35% over the rated value | More than 35% over the rated value |
 | Charging efficiency | A charge, Battery | AC 90% or more, DC 95% or more | AC 80 to 90%, DC 88 to 95% | AC under 80%, DC under 88% |
 | Voltage of an AC charge | A charge | No green | 207 to 253 V | Under 207 V or over 253 V |
@@ -38,7 +38,7 @@ Notes:
 ## Sources
 
 | Rule | Source |
-|---|---|
+| --- | --- |
 | Consumption | Real-world range is 15 to 30% under the WLTP value for a Model Y: [Electra](https://www.go-electra.com/en/newsroom/tesla-model-y-range/) |
 | Charging efficiency | ADAC measured a loss of 15.2% at a household socket and 7.7% at an 11 kW wallbox for a Model 3: [ADAC](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/ladeverluste-elektroauto-studie/) |
 | Voltage | EN 50160 sets 230 V with a tolerance of 10% for low-voltage networks: [EN 50160 summary](https://leonardo-energy.pl/wp-content/uploads/2016/07/EIM01201-Norma-EN-50160-ang..pdf) |

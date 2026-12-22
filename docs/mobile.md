@@ -15,7 +15,7 @@ The screenshots show synthetic data in the iPhone simulator. The app reads the [
 ## What the app does
 
 | Tab | What to open |
-|---|---|
+| --- | --- |
 | **Overview** | Switch cars by name. Check the charge level and range. Open **Status** for live values, lock history and tire pressures. **Location** shows the parked car when maps are on. |
 | **Drives** | Open a trip to see its stops. Select a drive for the route, charts and GPX file. Swipe between days in **Timeline**. **Report** combines trips and charges for a date range and exports CSV files. |
 | **Charging** | Compare daily energy totals. Open a session for the cost breakdown and power curve. **Charging insights** compares AC and DC use, rates and time to charge. |
@@ -41,7 +41,7 @@ Large text moves row details and figures onto separate lines. On wide screens, O
 ## Tools
 
 | Tool | Version | Use |
-|---|---|---|
+| --- | --- | --- |
 | Expo SDK | 58 (React Native 0.88, React 19.3) | [App runtime](../mobile/package.json) |
 | Bun | 1.4.3 | Installs the packages and runs the tests |
 | EAS CLI | 25 or newer | Cloud builds, push credentials, store uploads |
@@ -112,7 +112,7 @@ iOS keeps the Keychain entries of an app when a person deletes the app. Android 
 The server watches the TeslaMate MQTT feed and sends an alert when an event happens. It needs `MQTT_URL`. Read [Live status](live-status.md).
 
 | Event | When |
-|---|---|
+| --- | --- |
 | Charging started | The charge state turns to Charging |
 | Charging complete | A charge reaches the limit |
 | Charging stopped | A charge stops before the limit, for example when the cable comes out |
@@ -167,7 +167,7 @@ A store build connects to any server through the pairing code, so one build serv
 See the [mobile project guide](../mobile/AGENTS.md) for the full folder structure.
 
 | Path | Content |
-|---|---|
+| --- | --- |
 | [Expo config](../mobile/app.config.ts) | The app name, the IDs, the icons, the splash, and the plugins. `APP_VARIANT` and `EAS_PROJECT_ID` come from the environment. |
 | [EAS profiles](../mobile/eas.json) | Build profiles for development, the iOS simulator, preview and production |
 | [Routes](../mobile/src/app/) | The Expo Router routes: the root stack with Connect, and the five tabs with a stack each |
@@ -184,7 +184,7 @@ See the [mobile project guide](../mobile/AGENTS.md) for the full folder structur
 ## Checks
 
 | Command | Effect |
-|---|---|
+| --- | --- |
 | `bun run --cwd mobile lint` | ESLint with the Expo rules and the React Compiler rules |
 | `bun run --cwd mobile typecheck` | TypeScript in strict mode |
 | `bun test mobile` | The pure mobile tests |

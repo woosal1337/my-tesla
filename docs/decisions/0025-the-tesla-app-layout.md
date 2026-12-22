@@ -22,7 +22,7 @@ The Overview of the mobile app was the web Overview in cards: the car image, the
 7. Each value has one place. The space on a phone is small, so each value must earn its place.
 
    | Fact | Its one place |
-   |---|---|
+   | --- | --- |
    | State (Online, Charging, …), variant, age of the data | Title |
    | Battery level and range | Left callout |
    | Lock and Sentry Mode | Top callout (MQTT only) |

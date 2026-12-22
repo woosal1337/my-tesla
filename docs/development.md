@@ -3,7 +3,7 @@
 ## Tools
 
 | Tool | Version | Source of the version |
-|---|---|---|
+| --- | --- | --- |
 | Bun | 1.4.3 | `packageManager` in `package.json` |
 | Node.js | 24 | CI and the container image |
 | Python | 3.11 or newer | Runs `tools/quality.py` and the Python comment check |
@@ -31,7 +31,7 @@ Then point `DATABASE_URL` in `.env.local` at a database:
 ## Daily commands
 
 | Command | Effect |
-|---|---|
+| --- | --- |
 | `bun run dev` | Starts `next dev` on port 3000 |
 | `python3 tools/quality.py check` | Runs all gates: format, source comments, lint, types, unused code, tests |
 | `bun test` | Runs the tests only |

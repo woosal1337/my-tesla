@@ -7,7 +7,7 @@ An absent required check fails the runner. A skipped check is not a pass.
 ## Gates
 
 | Gate | Command |
-|---|---|
+| --- | --- |
 | Format | `bun run format:check` (Prettier 3.9.9) |
 | Source comments | `bun run check:source` |
 | Lint | `bun run lint` (ESLint with the Next.js rules) |
@@ -38,7 +38,7 @@ Keep the exclusions narrow. Do not exclude a source directory merely because it 
 `tools/check-source-policy.ts` lists the tracked and the untracked files with `git ls-files`, then sends each file to a parser:
 
 | Files | Parser |
-|---|---|
+| --- | --- |
 | `.ts`, `.tsx`, `.js`, `.mjs`, `.json` | The TypeScript compiler, through `tools/check-source-comments.mjs` |
 | `.py` | Python `tokenize` and `ast`, through `tools/check-source-comments.py` |
 | `.css` | PostCSS |

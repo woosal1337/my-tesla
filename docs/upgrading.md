@@ -47,7 +47,7 @@ The read-only role keeps its access to new tables, because of the `ALTER DEFAULT
 The table lists tests against a TeslaMate database. The [2.5.0 screenshots](screenshots.md) use the built-in demo data.
 
 | Dashboard | TeslaMate |
-|---|---|
+| --- | --- |
 | 2.4.0 | 4.4.0 |
 | 2.3.0 | 4.3.0 |
 | 2.2.2 | 4.3.0 |

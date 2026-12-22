@@ -3,7 +3,7 @@
 The app has six read-only `GET` endpoints for scripts, widgets, home automation, and the [mobile app](mobile.md), and one endpoint for push alerts. Each call needs an account: a script sends a token, the mobile app sends its phone token, and a browser sends its session cookie. Read [Accounts and sign-in](authentication.md) first.
 
 | Endpoint | Gives |
-|---|---|
+| --- | --- |
 | `/api/cars.json` | The cars, as JSON: `id`, `name`, `model`, and `trim` of each car, and `defaultCarId`, the car with the latest position |
 | `/api/cars/{carId}/summary.json` | The car status now, as JSON. Add `?location=1` for the position and the navigation. |
 | `/api/cars/{carId}/drives.csv` | All drives as CSV. Optional `from` and `to` dates, as `YYYY-MM-DD`. |
@@ -20,7 +20,7 @@ The car id is the TeslaMate number of the car. The dashboard address uses the ca
 The units are always metric, so a script does not depend on the Settings page:
 
 | Field suffix | Unit |
-|---|---|
+| --- | --- |
 | `Km` | Kilometers |
 | `Kmh` | Kilometers per hour |
 | `C` | Degrees Celsius |
@@ -31,7 +31,7 @@ The units are always metric, so a script does not depend on the Settings page:
 Times are ISO 8601 in UTC. A value that TeslaMate does not have is `null`.
 
 | Field | Meaning |
-|---|---|
+| --- | --- |
 | `state` | `driving`, `charging`, `online`, `asleep`, `offline`, or `unknown`. A connected MQTT feed sets it first. |
 | `updatedAt` | The time of the last position or state change |
 | `battery.rangeKind` | `rated` or `ideal`, from the Settings of the shared `owner` user |
@@ -72,7 +72,7 @@ The choice travels in the link as `show=drives` or `show=charges`; without it th
 `/api/push` registers a phone for push alerts. Only the [mobile app](mobile.md) uses it. Each request with a body needs `Content-Type: application/json`.
 
 | Method | Body | Effect |
-|---|---|---|
+| --- | --- | --- |
 | `GET` | None | `{ "enabled": true, "events": [...] }`: whether the server can send alerts, and the events with `id`, `title`, and `description` |
 | `PUT` | `{ "token": "ExponentPushToken[...]", "events": ["charging-complete"] }` | Saves the phone and its events. An empty list removes the phone. |
 | `DELETE` | `{ "token": "ExponentPushToken[...]" }` | Removes the phone. Answers 204. |
@@ -85,7 +85,7 @@ The choice travels in the link as `show=drives` or `show=charges`; without it th
 The [mobile app](mobile.md) reads its screens from `/api/app/cars/{carId}/…`. Unlike the endpoints above, these answers are formatted for the person who asks: the server applies the units, the number style, the date and clock format, the currency, the time zone, the place names, and the map setting from Settings, as it does for the pages. Each answer uses the Settings of the signed-in account. An answer leaves out a stat without a value, such as "—", unless its `detail` gives the reason.
 
 | Endpoint | Screen |
-|---|---|
+| --- | --- |
 | `overview` | The Overview: the car with its callouts (battery and range, security with the MQTT feed, the power and limit of a charge or the charge port or the odometer), `car.imageFrame` with the part of the image that the car fills (`left`, `top`, `width`, and `height` in fractions of the image width and height, `null` without an image), the menu rows with their summaries (the last drive and charge, the cold battery with the health and capacity, the distance and efficiency of the default period, the count of the visited places in the default period, the live values that the stage does not show), the battery, stats, the Live card, the lock and Sentry Mode history, Today with the key of its strip in `today.legend`, tires, and location. `location.place` is the place of a parked car in the place style of the Settings: the end of the last drive, else the place of the last charge. `location.since` says since when the car is there, for example "Parked since today at 16:25 · 1 h 35 min". Both are `null` while the car drives, `place` is `null` for an unknown place, and `since` is `null` without a drive. The Location row of the menu shows the place as its summary. The menu has the Location row only when `location` is not `null`: the car has a position, the Overview card "Location" is on, and the maps show. The same place name can also show in the summaries of the Drives and Charging rows. `location.lastSeen` stays for older apps. The app shows the age of the position with `activity.updated`. The Overview card "Last drive and charge" off gives the Drives and Charging rows the summary `null`. The Overview card "Live status" off gives the Status row the summary `null`. The row names live values only when `live` is not `null`. The row stays, because Status also holds Today, the tires, and the car figures. The climate state is the detail of the stat "Cabin". A tire with a slow-leak warning has the tone `warning` and the leak sentence in its note, unless its tone is `bad`. The tone of a tire compares its pressure with the range for the outside temperature of the Overview, for example 37 to 42 psi at −10 °C |
 | `drives`, `drives/{driveId}`, `trips/{tripId}` | The trip list by day, each day with its trip count and distance, a drive with its charts, and a trip with its legs and stops |
 | `charges`, `charges/{chargeId}` | The charge list by day, each day with the energy added, and a charge with its figures, cost breakdown, and charts. The stat "Cost" gives the source of the cost in its `detail`, and the cost breakdown has no `source` of its own. |
@@ -106,7 +106,7 @@ The `vehicle` field is `null` when the driver hides the car or the server has no
 The app signs in through these endpoints, which need no session:
 
 | Endpoint | Method | Use |
-|---|---|---|
+| --- | --- | --- |
 | `/api/app/pair` | `POST` `{ "code": "…", "name": "Ege's iPhone", "platform": "ios" }` | Trades the one-time code of the QR code for a phone token that waits for approval. Answers 201 `{ token, status: "pending", user: { name } }`, 400 for a used or expired code, and 429 after too many tries. |
 | `/api/app/pair/status` | `GET` with the phone token | `{ status: "pending" }` until the person allows the phone on the web, then `{ status: "active", user }`. 401 once the pairing is denied or expired. |
 | `/api/app/me` | `GET`, `DELETE` with the phone token | The signed-in account, and sign-out of the phone |
@@ -135,4 +135,3 @@ A script cannot sign in through a browser. Make a token for it:
    ```
 
 The answers use the Settings of the account that made the token, so the CSV files use its units and time zone. A token lasts 90 days after its last use. To stop it, sign it out in **Account**. Give each script its own token, so that you can stop one without the others. A call without a valid token gets 401.
-

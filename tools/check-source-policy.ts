@@ -4,7 +4,7 @@ import path from "node:path";
 import postcss from "postcss";
 import { Parser, parseAllDocuments } from "yaml";
 
-type Group = "script" | "python" | "style" | "yaml" | "lineConfig";
+type Group = "script" | "style" | "yaml" | "lineConfig";
 
 const scriptExtensions = new Set([
   ".js",
@@ -26,21 +26,6 @@ const lineConfigNames = new Set([
   ".dockerignore",
   "Dockerfile",
 ]);
-const proseExtensions = new Set([".md", ".txt"]);
-const assetExtensions = new Set([
-  ".ico",
-  ".png",
-  ".jpg",
-  ".jpeg",
-  ".webp",
-  ".avif",
-  ".gif",
-  ".svg",
-  ".woff",
-  ".woff2",
-]);
-const generatedFiles = new Set(["bun.lock", "mobile/bun.lock"]);
-const legalFiles = new Set(["LICENSE"]);
 const vendoredFiles = new Set(["src/components/ui/map.tsx"]);
 
 function authoredFiles(): string[] {
@@ -52,32 +37,22 @@ function authoredFiles(): string[] {
   return output.split("\0").filter((file) => file && existsSync(file));
 }
 
-function groupOf(file: string): Group | "skip" | "unsupported" {
+function groupOf(file: string): Group | null {
   const name = path.basename(file);
   const extension = path.extname(file);
-  if (
-    generatedFiles.has(file) ||
-    legalFiles.has(file) ||
-    vendoredFiles.has(file) ||
-    proseExtensions.has(extension) ||
-    assetExtensions.has(extension)
-  ) {
-    return "skip";
-  }
+  if (vendoredFiles.has(file)) return null;
   if (lineConfigNames.has(name)) return "lineConfig";
   if (scriptExtensions.has(extension)) return "script";
-  if (extension === ".py") return "python";
   if (extension === ".css") return "style";
   if (extension === ".yml" || extension === ".yaml") return "yaml";
-  return "unsupported";
+  return null;
 }
 
 function lineOf(text: string, offset: number): number {
   return text.slice(0, offset).split("\n").length;
 }
 
-function runAdapter(argv: string[], files: string[]): boolean {
-  if (!files.length) return true;
+function runAdapter(argv: string[], files: string[] = []): boolean {
   const [command, ...args] = argv;
   return (
     spawnSync(command, [...args, ...files], { stdio: "inherit" }).status === 0
@@ -143,7 +118,6 @@ function checkLineConfig(file: string): string[] {
 function main(): number {
   const groups: Record<Group, string[]> = {
     script: [],
-    python: [],
     style: [],
     yaml: [],
     lineConfig: [],
@@ -151,11 +125,7 @@ function main(): number {
   const errors: string[] = [];
   for (const file of authoredFiles()) {
     const group = groupOf(file);
-    if (group === "unsupported") {
-      errors.push(`${file}: Add a source adapter for this file type.`);
-    } else if (group !== "skip") {
-      groups[group].push(file);
-    }
+    if (group) groups[group].push(file);
   }
   errors.push(...groups.style.flatMap(checkStyle));
   errors.push(...groups.yaml.flatMap(checkYaml));
@@ -165,11 +135,11 @@ function main(): number {
     ["bun", "tools/check-source-comments.mjs"],
     groups.script,
   );
-  const pythonPass = runAdapter(
-    ["python3", "tools/check-source-comments.py"],
-    groups.python,
-  );
-  return errors.length || !scriptsPass || !pythonPass ? 1 : 0;
+  const allFilesPass = runAdapter([
+    "python3",
+    "tools/check-source-comments.py",
+  ]);
+  return errors.length || !scriptsPass || !allFilesPass ? 1 : 0;
 }
 
 process.exit(main());

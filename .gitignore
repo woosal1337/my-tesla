@@ -42,3 +42,5 @@ __pycache__/
 /mobile/*.mobileprovision
 /mobile/credentials.json
 /.wrangler/
+/.claude/settings.local.json
+/.claude/worktrees/

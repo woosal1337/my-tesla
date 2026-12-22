@@ -49,7 +49,7 @@ The app turns on the React Compiler and typed routes, as the SDK template does.
 
 ## Quality and delivery
 
-The gates run through `tools/quality.py`, which reads `PROJECT.json`. The commit hook runs all gates. The push hook runs `bun test`. CI runs the gates and the build. The source-comment gate uses a parser for each file type.
+The gates run through `tools/quality.py`, which reads `PROJECT.json`. The commit hook runs all gates. The push hook runs `bun test`. CI runs the gates and the build. The source-comment gate uses a parser for each file type. [Decision 0047](../docs/decisions/0047-foundation-version-3.md) records the current foundation.
 
 ## Sources and open questions
 

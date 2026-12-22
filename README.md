@@ -28,7 +28,7 @@
 [TeslaMate](https://github.com/teslamate-org/teslamate) records your drives and charges. With My Tesla you can trace a trip, check charging costs or see how your battery changes over time. The server uses a **read-only** database account. Only the server connects to TeslaMate.
 
 | Platform | Version | Get started |
-|---|---|---|
+| --- | --- | --- |
 | Web dashboard and API | [2.5.0](package.json) | [Install the server](docs/installation.md) · [Upgrade](docs/upgrading.md) |
 | iOS and Android | [1.0.0](mobile/app.config.ts) | [Build the app](docs/mobile.md#run-on-a-simulator-or-a-phone) · [Pair a phone](docs/mobile.md#sign-in-to-a-real-server) |
 
@@ -58,7 +58,7 @@ The [screen gallery](docs/screenshots.md) uses synthetic data around Phoenix, Ar
 ## Features
 
 | Find out | Web | Mobile app |
-|---|---|---|
+| --- | --- | --- |
 | Is the car locked? How long until it reaches the charge limit? | Overview → Live | Overview → Status |
 | Where did I stop on a trip? | Drives → select a trip | Drives → select a trip |
 | When did I drive, park or charge on a given day? | Overview → Timeline | Overview → Timeline |
@@ -92,7 +92,7 @@ Open [Juniper in the local demo](http://localhost:3000/cars/2). The demo has no 
 ## Documentation
 
 | Topic | Guide |
-|---|---|
+| --- | --- |
 | Set up a server | [Installation](docs/installation.md) · [Database role](docs/teslamate-database.md) · [Upgrades](docs/upgrading.md) |
 | Manage access | [Accounts and sign-in](docs/authentication.md) · [Privacy and map settings](docs/privacy.md) |
 | Configure the dashboard | [Settings](docs/configuration.md) · [Live status](docs/live-status.md) · [Value colors](docs/value-colors.md) |

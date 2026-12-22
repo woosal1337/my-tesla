@@ -1,5 +1,10 @@
 {
   "name": "my-tesla",
+  "audience": "public",
+  "owner": {
+    "name": "Ege Chelebi",
+    "email": "ege@chele.bi"
+  },
   "board": {
     "key": "TSLA",
     "org": "Personal",
@@ -35,7 +40,7 @@
       "tailwindcss",
       "postgresql"
     ],
-    "visibility": "private",
+    "visibility": "public",
     "default_branch": "main"
   },
   "stack": {
@@ -51,7 +56,22 @@
       "name": "Bun",
       "version": "1.4.3"
     },
-    "lockfile": "bun.lock"
+    "lockfile": "bun.lock",
+    "tools": {
+      "uv": "0.13.1",
+      "gitleaks": "8.30.1",
+      "ruff": "0.17.4",
+      "markdownlint-cli2": "0.24.1",
+      "mypy": "2.4.1",
+      "vulture": "2.16"
+    }
+  },
+  "spec": {
+    "tool": "OpenSpec",
+    "package": "@fission-ai/openspec",
+    "version": "2.0.0",
+    "schema": "spec-driven",
+    "agents": ["claude", "codex", "cursor", "pi"]
   },
   "commands": {
     "test": ["bun", "test"],
@@ -62,7 +82,33 @@
   "quality": {
     "pre_commit_version": "4.6.2",
     "required": ["typecheck", "unused", "mobile-lint", "mobile-typecheck"],
+    "source_comments": {
+      "directives": [],
+      "exclude": ["src/components/ui/map.tsx", ".gitleaksignore"]
+    },
+    "commits": {
+      "since": "b9e1e70c6765ff530ec62f6d0e226f9ff757adeb"
+    },
     "checks": [
+      {
+        "id": "spec",
+        "env": {
+          "DO_NOT_TRACK": "1"
+        },
+        "argv": [
+          "npx",
+          "-y",
+          "@fission-ai/openspec@2.0.0",
+          "validate",
+          "--all",
+          "--strict",
+          "--no-interactive"
+        ]
+      },
+      {
+        "id": "secrets",
+        "argv": ["python3", "tools/check-secrets.py"]
+      },
       {
         "id": "format",
         "argv": ["bun", "run", "format:check"]
@@ -92,8 +138,55 @@
         "argv": ["bun", "run", "check:unused"]
       },
       {
+        "id": "verify",
+        "argv": ["python3", "tools/check-verify.py"]
+      },
+      {
+        "id": "markdown",
+        "argv": ["npx", "-y", "markdownlint-cli2@0.24.1"]
+      },
+      {
+        "id": "tools-format",
+        "argv": [
+          "uvx",
+          "ruff@0.17.4",
+          "format",
+          "--check",
+          "--isolated",
+          "tools"
+        ]
+      },
+      {
+        "id": "tools-lint",
+        "argv": ["uvx", "ruff@0.17.4", "check", "--isolated", "tools"]
+      },
+      {
+        "id": "tools-types",
+        "argv": ["uvx", "mypy@2.4.1", "tools", "--exclude", "/tests/"]
+      },
+      {
+        "id": "tools-unused",
+        "argv": [
+          "uvx",
+          "vulture@2.16",
+          "tools",
+          "--exclude",
+          "*/tests/*",
+          "--min-confidence",
+          "60"
+        ]
+      },
+      {
+        "id": "tools-test",
+        "argv": ["python3", "-m", "unittest", "discover", "-s", "tools/tests"]
+      },
+      {
         "id": "test",
         "argv": ["bun", "test"]
+      },
+      {
+        "id": "commits",
+        "argv": ["python3", "tools/check-commits.py"]
       }
     ]
   },
@@ -103,8 +196,8 @@
   },
   "foundation": {
     "template": "ege-repository-foundation",
-    "version": 1,
+    "version": 3,
     "workflow_id": "create-repository",
-    "workflow_version": 2
+    "workflow_version": 3
   }
 }

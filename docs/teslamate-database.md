@@ -32,7 +32,7 @@ TeslaMate creates its database with the user `teslamate`. That user is a superus
 What the SQL does:
 
 | Statement | Effect |
-|---|---|
+| --- | --- |
 | `GRANT SELECT ON ALL TABLES IN SCHEMA public` | Reads the car data tables that exist now |
 | `ALTER DEFAULT PRIVILEGES FOR ROLE teslamate` | Reads the tables that a later TeslaMate migration adds |
 | `ALTER ROLE ... default_transaction_read_only` | Makes each session read-only, also outside the dashboard |
@@ -46,7 +46,7 @@ If your TeslaMate database uses other names, change `teslamate` in the SQL to yo
 The TeslaMate Compose file does not publish the database port. Pick one path:
 
 | Path | `DATABASE_URL` host | When to use it |
-|---|---|---|
+| --- | --- | --- |
 | Same Compose project or the same Docker network | `database` | The dashboard runs as a container next to TeslaMate. This is the recommended path. |
 | A published port on the host | `127.0.0.1` | The dashboard runs from source on the same host. Publish the port only on `127.0.0.1`. |
 | An SSH tunnel | `127.0.0.1` | You develop on another computer. Read [Development](development.md). |
@@ -64,7 +64,7 @@ If the password has special characters, encode them for a URL. For example, writ
 The app checks the value at the first request:
 
 | Problem | Message |
-|---|---|
+| --- | --- |
 | No value | `Set DATABASE_URL to the read-only TeslaMate role.` |
 | Wrong scheme | `Use the postgres or postgresql scheme in DATABASE_URL.` |
 | The user `teslamate` or `postgres` | `Use the read-only role in DATABASE_URL, not the privileged user "teslamate".` |
@@ -76,14 +76,14 @@ curl -s http://127.0.0.1:3000/api/health
 ```
 
 | Answer | Meaning |
-|---|---|
+| --- | --- |
 | `200` and `{"status":"ok","database":"ok"}` | The app reads the database. |
 | `503` and an error message | The app cannot read the database. Read [Troubleshooting](troubleshooting.md). |
 
 ## What the dashboard reads
 
 | Table | Use |
-|---|---|
+| --- | --- |
 | `cars`, `car_settings`, `settings` | Car names, models, efficiency, and the default units |
 | `positions` | Last position, battery, range, temperatures, tire pressure, drive routes |
 | `drives`, `addresses`, `geofences` | Drives, place names, and charging costs by place |

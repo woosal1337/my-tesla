@@ -3,10 +3,12 @@
 ## Tools
 
 | Tool | Version | Source of the version |
-|---|---|---|
+| --- | --- | --- |
 | Bun | 1.4.3 | `packageManager` in `package.json` |
 | Node.js | 24 | CI and the container image |
-| Python | 3.11 or newer | Runs `tools/quality.py` and the Python comment check |
+| Python | 3.12 or newer | Runs `tools/quality.py`, the comment check, and the agent hooks |
+| uv | 0.13.1 | Runs pre-commit, Ruff, mypy, and vulture |
+| gitleaks | 8.30.1 | Finds secrets and private data before a commit |
 | pre-commit | 4.6.2 | Installs the Git hooks |
 | Docker | Compose v2 | Only for the demo database and the image |
 
@@ -31,9 +33,9 @@ Then point `DATABASE_URL` in `.env.local` at a database:
 ## Daily commands
 
 | Command | Effect |
-|---|---|
+| --- | --- |
 | `bun run dev` | Starts `next dev` on port 3000 |
-| `python3 tools/quality.py check` | Runs all gates: format, source comments, lint, types, unused code, tests |
+| `python3 tools/quality.py check` | Runs all gates. [Quality gates](quality.md) lists them. |
 | `bun test` | Runs the tests only |
 | `bun run build` | Builds the standalone server |
 | `bun run format` | Formats every file with Prettier |

@@ -29,7 +29,7 @@ The server formats, and the app draws.
 4. The app keeps no formatter of its own. `src/format.ts` holds only the charge countdown, because it counts down on the device between two requests.
 5. A new screen starts on the server. Read "Add a screen" below.
 
-```
+```text
 mobile/src/
   app/            Expo Router routes. A route file reads its params and renders a screen.
   screens/        Screens that more than one route shows, such as the charge screen in Drives and Charging
@@ -76,7 +76,7 @@ Use these components. Do not style a screen with raw colors or new text sizes.
 Put an action of a screen above its long content, never after the last row.
 
 | Component | Use |
-|---|---|
+| --- | --- |
 | `Text` | All text. Variants: `body`, `label`, `caption`, `strong`, `value`, `heading`, `title`, `display`, `hero`. Pass `tone` for a palette color or `color` for a computed one. `hero`, `display`, and `title` stop growing at 1.2 times the font scale, and every other variant at 2 times (`largeTextCap` and `textCap` in `src/theme/text-size.ts`). Pass `maxFontSizeMultiplier` only for a label of a repeated control or an axis. |
 | `Screen` | The scroll container of every screen except Connect. It sets the insets for the transparent header and the tab bar, and the refresh control. It keeps the content in a column of at most 672 pt in the middle of a wide window: `useScreenInset()` gives the side padding from `screenInset()` in `screen-inset.ts`, at least 20 pt (`screenPadding`), so a phone keeps 20 pt. The column is padding, not a wrapper view, so the children stay direct children of the ScrollView. A screen that uses the width for more content, such as the Overview with its sidebar, passes `fullWidth` and keeps 20 pt. [Decision 0043](../docs/decisions/0043-a-readable-column-on-wide-screens.md) explains the column. A screen without a native header, such as the Overview on a phone, passes `withoutHeader`: a strip in the page background covers the status bar, and Android keeps the content below it. A screen with a header that leaves the status bar open, such as the Overview on an iPad, passes `coverStatusBar`: the strip shows where the screen lies under the header, which `headerCoversScreen()` decides. When the active tab is pressed again, iOS scrolls the screen back to the offset at rest, so a large title returns to its full size. `dimmed` fades the content while the next filter loads. `StickyHeaderComponent` goes to the ScrollView. `StatusBarStrip` is the strip alone, for Connect, which draws its own ScrollView. |
 | `Panel` | A card: a muted title, an optional note on the right, and children. With large text, the note goes under the title and wraps. A `Button` inside a panel gets the page background. A server builder gives a panel that does not follow the period of its page a title that names its own range, for example "Charging time, last 2 years". |
@@ -184,7 +184,7 @@ The app follows the Tesla style of the web. `research/ui-stack.md` has the token
 ## Checks
 
 | Command | Effect |
-|---|---|
+| --- | --- |
 | `bun run --cwd mobile lint` | ESLint with the Expo rules and the React Compiler rules |
 | `bun run --cwd mobile typecheck` | TypeScript, with the typed routes |
 | `bun test mobile` | The pure tests of the app. The root `bun test` runs them too. |

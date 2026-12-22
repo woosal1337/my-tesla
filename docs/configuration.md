@@ -5,7 +5,7 @@ The server reads environment variables at the first request. The browser never s
 ## Environment variables
 
 | Name | Required | Default | Value |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `DATABASE_URL` | Yes | None | `postgresql://teslamate_ro:<password>@<host>:5432/teslamate`. The app refuses the users `teslamate` and `postgres`. Read [Connect to the TeslaMate database](teslamate-database.md). |
 | `STATEMENT_TIMEOUT_MS` | No | `15000` | The longest time for one query, in milliseconds. A positive whole number. |
 | `DATABASE_POOL_MAX` | No | `5` | The most database connections at the same time. A positive whole number. |
@@ -36,7 +36,7 @@ The server reads environment variables at the first request. The browser never s
 Open Settings from the tab bar. Each change saves at once, and a preview shows the result.
 
 | Group | Settings |
-|---|---|
+| --- | --- |
 | Units | Distance (km, mi), temperature (°C, °F), tire pressure (bar, psi, kPa), efficiency (Wh per distance, kWh per 100, distance per kWh), range (rated, ideal) |
 | Date and time | Time zone, 24-hour or 12-hour clock, date order, first day of the week |
 | Numbers | Number style (`1,234.5`, `1.234,5`, or `1 234,5`) |

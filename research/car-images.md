@@ -14,7 +14,7 @@ Research date: 2026-10-18. This page checks the car image of every model, color,
 `identify/1` in [`elixir/lib/teslamate/vehicles/vehicle.ex`][tm-vehicle] fills the `cars` table from `vehicle_config` of the Tesla API:
 
 | Column | Value |
-|---|---|
+| --- | --- |
 | `model` | From `car_type`: `models`, `models2`, and `lychee` give `S`. `model3` gives `3`. `modelx` and `tamarind` give `X`. `modely` gives `Y`. `cybertruck` gives `Cybertruck`. |
 | `trim_badging` | The badge in capitals, such as `50`, `74D`, `P74D`, `100D`, and `P100D` |
 | `exterior_color` | The API value as it is, such as `PearlWhite` or `StealthGrey` |
@@ -55,7 +55,7 @@ The values in the table come from cars that people pasted in issues ("car" in th
 The render is 1440 by 810 px, and the car covers only a part of it. `carImage()` returns the URL and the frame of the generation: the box that the car fills, in fractions of the image width and height. The app API sends the frame as `car.imageFrame`, and the app scales the image so that the car spans the stage. Read [decision 0028](../docs/decisions/0028-the-car-fills-the-stage.md).
 
 | Generation (profile in `car-image.ts`) | left | top | width | height |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Model Y 2020 to 2025, `v1/compositor`, `STUD_3QTR` | 0.234 | 0.281 | 0.535 | 0.416 |
 | Model Y from 2025, `FRONT34` | 0.227 | 0.275 | 0.558 | 0.422 |
 | Model 3 2017 to 2023, `v1/compositor` | 0.144 | 0.294 | 0.688 | 0.446 |
@@ -99,7 +99,7 @@ Reconsider when Tesla blocks direct links, retires the compositor, or the owners
 A paint code and a wheel code do not depend on each other within a generation, so each row checks one color with the usual wheel, or one wheel with one color. Result "right" means the URL did not change and was right. "fixed" means the car had no image or showed other wheels before.
 
 | Generation | Field | TeslaMate value (other field) | Source | Compositor, model, options | Result |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Y-2020 | color | PearlWhite (Gemini19) | [car][md40] | v1 `my` `$MTY09,$PPSW,$WY19B,$INPB0` | right |
 | Y-2020 | color | SolidBlack (Gemini19) | [table][matedroid] | v1 `my` `$MTY09,$PBSB,$WY19B,$INPB0` | right |
 | Y-2020 | color | MidnightSilver (Gemini19) | [car][tm3565] | v1 `my` `$MTY09,$PMNG,$WY19B,$INPB0` | right |

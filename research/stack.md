@@ -5,7 +5,7 @@ Research date: 2026-09-30
 ## Requirements and selected versions
 
 | Component | Selection | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Runtime | Node.js 24 LTS | Next.js 16.4.5 needs 20.9 or newer. 24 is the active LTS line. |
 | Framework | Next.js 16.4.5, App Router, `src/` directory | Server components keep the database on the server. |
 | Package manager and tests | Bun 1.4.3 | The owner's choice for the whole project. `bun test` removes the need for Vitest. |
@@ -23,7 +23,7 @@ Record a version constraint when the framework controls a runtime or peer depend
 Research date: 2026-10-17. The versions come from `expo-template-default@58.0.23` and `bun x expo install`, which picks the version that fits the SDK.
 
 | Component | Selection | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Framework | Expo SDK 58.0.14, React Native 0.88.0, React 19.3.0 | The current SDK. Expo builds, push, and the native modules come from one release. |
 | Navigation | Expo Router 58.0.23 with `expo-router/native-tabs` | File routes like the web app, native tab bars, typed routes, and `Stack.Protected` for the Connect screen |
 | Server data | TanStack Query 5.104.3 | Cache, refetch on focus and at an interval, and mutations for the alert settings |
@@ -49,7 +49,7 @@ The app turns on the React Compiler and typed routes, as the SDK template does.
 
 ## Quality and delivery
 
-The gates run through `tools/quality.py`, which reads `PROJECT.json`. The commit hook runs all gates. The push hook runs `bun test`. CI runs the gates and the build. The source-comment gate uses a parser for each file type.
+The gates run through `tools/quality.py`, which reads `PROJECT.json`. The commit hook runs all gates. The push hook runs `bun test`. CI runs the gates and the build. The source-comment gate uses a parser for each file type. [Decision 0047](../docs/decisions/0047-foundation-version-3.md) records the current foundation.
 
 ## Sources and open questions
 

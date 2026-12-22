@@ -5,7 +5,7 @@ TeslaMate can send the current state of each car to an MQTT broker. The web dash
 ## What the Live card shows
 
 | Tile | Values |
-|---|---|
+| --- | --- |
 | Lock | Locked or unlocked, Sentry Mode, someone inside |
 | Openings | All closed, or each open door, window, trunk, frunk, and the sunroof |
 | Charging | Plugged in, charging state, power, the limit, the time left, a scheduled start |
@@ -132,7 +132,7 @@ If you set `MQTT_NAMESPACE` in TeslaMate, set the same value in My Tesla. Restar
 ## Troubleshooting
 
 | What you see | Cause and fix |
-|---|---|
+| --- | --- |
 | No Live card | `MQTT_URL` is empty, or Settings, Overview, Live status is off. |
 | "Feed offline" in the card header | My Tesla cannot reach or log in to the broker. The server log shows a line that starts with `MQTT:`. Check the host, the user, and the password. |
 | "No live values yet" | The broker has no values for this car. TeslaMate sends them when the car is online. Check that TeslaMate has `DISABLE_MQTT=false`. |

@@ -9,7 +9,7 @@ How does a self-hosted dashboard with one to five people replace Cloudflare Acce
 ## Other self-hosted projects
 
 | Project | First run | Setup race | Roles and invites | Sessions | Phone sign-in |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Coolify | With no user, the login page sends to `/register`. The first user becomes root, and registration closes. | Optional `ROOT_*` variables create the root user. The docs warn: "Anyone who reaches the registration page first can become the instance admin." | Owner, admin, member. Invite links that last 3 days. Root cannot be deleted. | Database, 7 days | No app |
 | Immich | An admin sign-up that works only while no admin exists | Only that check | The admin creates users | Opaque token stored as a SHA-256 hash, per-device list | Password or OAuth |
 | Home Assistant | Onboarding under a lock | None | The admin adds people | 30-minute access token, a refresh token per device, revocable | OAuth 2 with PKCE |
@@ -22,7 +22,7 @@ Fresh setup pages are scanned: Wordfence counted about 7,500 scans a day for ope
 ## Decisions
 
 | Topic | Decision | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Build or buy | Build a small implementation on the session guide of pilcrow | Better Auth fits many apps, but its first ten advisories of June to September 2026 were critical or high, it has no first-run gate, and its device plugin works in the other direction. Auth.js gets only security fixes. Lucia is deprecated and points to the same guide. The own code is four tables and a few hundred lines with tests. |
 | Storage | `node:sqlite` in `auth.sqlite` next to the Settings file, WAL mode, foreign keys, versioned migrations | No new dependency. Release candidate in Node 24.15 and later, no flag. A JSON file has no transactions, so two people could pass the setup at once. TeslaMate stays read-only. |
 | Passwords | Argon2id from `node:crypto`: 19 MiB, 2 passes, 1 lane, 16-byte salt, 32-byte hash in the PHC format, NFKC normalized, compared in constant time, at most two hashes at once | The OWASP minimum. `crypto.argon2` exists since Node 24.7 and gives the same result in Bun, so the tests run it. |

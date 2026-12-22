@@ -21,7 +21,7 @@ Open an issue with the "Feature request" form. Describe the problem first, then 
 2. Open an issue first for a large change, so that we agree on the design before you write it.
 3. Make the smallest change that solves the problem.
 4. Add or update the tests next to the module that you change, with the `.test.ts` suffix.
-5. Run the gates:
+5. Install [uv](https://docs.astral.sh/uv/) and [gitleaks](https://github.com/gitleaks/gitleaks), then run the gates:
 
    ```bash
    python3 tools/quality.py check
@@ -44,8 +44,9 @@ Open an issue with the "Feature request" form. Describe the problem first, then 
 ## Commits
 
 - Write the title in the imperative mood, for example "Add the mileage chart".
+- Write at most 72 characters, start with a capital letter, and end without a period.
 - Keep each commit focused on one change.
-- The pre-commit hook runs the gates, and the pre-push hook runs the tests. Install them with `python3 tools/quality.py hooks-install`.
+- The pre-commit hook runs the gates, the commit-msg hook checks the title, and the pre-push hook runs the tests. Install them with `python3 tools/quality.py hooks-install`.
 
 ## Documentation
 

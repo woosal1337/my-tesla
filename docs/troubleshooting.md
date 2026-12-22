@@ -12,7 +12,7 @@ docker compose logs --tail 100 dashboard
 The `detail` field gives the database error.
 
 | Detail | Cause | Fix |
-|---|---|---|
+| --- | --- | --- |
 | `Set DATABASE_URL to the read-only TeslaMate role.` | The variable is empty. | Set `DATABASE_URL`. |
 | `Use the read-only role in DATABASE_URL, not the privileged user "teslamate".` | The URL uses the TeslaMate superuser. | Create `teslamate_ro` and use it. Read [Connect to the TeslaMate database](teslamate-database.md). |
 | `password authentication failed for user "teslamate_ro"` | Wrong password | Set the password again with `ALTER ROLE teslamate_ro PASSWORD '...'`. Encode special characters in the URL. |
@@ -42,7 +42,7 @@ The new TeslaMate version can change a table. Read [Upgrading](upgrading.md).
 ## Settings show "Not saved"
 
 | Cause | Fix |
-|---|---|
+| --- | --- |
 | The server cannot write `PREFERENCES_FILE`. | Mount a writable volume at `/data`. The image runs as uid 1001. |
 | The proxy changes the host name. | Forward the original `Host` or `X-Forwarded-Host` header. Read [Accounts and sign-in](authentication.md#server-actions-and-the-host-name). |
 

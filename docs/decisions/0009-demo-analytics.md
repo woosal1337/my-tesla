@@ -2,7 +2,7 @@
 
 Date: 2026-10-01
 
-Status: Accepted.
+[Decision 0047](0047-demo-privacy.md) replaces this decision.
 
 ## Context
 

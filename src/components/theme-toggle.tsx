@@ -3,7 +3,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useTransition } from "react";
 import { saveTheme } from "@/app/cars/[carId]/settings/actions";
-import { analyticsEvents, trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 function currentTheme(): "light" | "dark" {
@@ -18,7 +17,6 @@ export function ThemeToggle({ className }: { className?: string }) {
   function toggle() {
     const next = currentTheme() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
-    trackEvent(analyticsEvents.themeChange, { theme: next });
     startTransition(async () => {
       await saveTheme(next);
     });

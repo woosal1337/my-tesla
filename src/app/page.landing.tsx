@@ -25,7 +25,7 @@ export default function StaticHome() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <Landing stars={null} counted={false} live={false} />
+      <Landing stars={null} live={false} />
     </>
   );
 }

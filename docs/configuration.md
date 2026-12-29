@@ -16,8 +16,6 @@ The server reads environment variables at the first request. The browser never s
 | `CF_ACCESS_TEAM_DOMAIN` | No | Empty | With `CF_ACCESS_AUD`, the app accepts only requests with a valid Cloudflare Access token. Read [Verify the Cloudflare Access token](authentication.md#verify-the-cloudflare-access-token). |
 | `CF_ACCESS_AUD` | No | Empty | The Application Audience tag of the Cloudflare Access application |
 | `SITE_URL` | No | `VERCEL_PROJECT_PRODUCTION_URL` on Vercel, else empty | The public address, such as `https://tesla.example.com`. Link previews, the canonical link, `robots.txt`, and the sitemap use it. Read [Link previews and icons](demo-site.md#link-previews-and-icons). |
-| `OPEN_ANALYTICS_URL` | No | Empty | Demo mode only. The Open Analytics collector, such as `https://oa-c.example.com`. Read [Analytics on the demo site](demo-site.md#analytics-on-the-demo-site). |
-| `OPEN_ANALYTICS_KEY` | No | Empty | Demo mode only. The public tracking key of the Open Analytics site. Both variables must be set. |
 | `PORT` | No | `3000` | The port of the standalone server |
 | `HOSTNAME` | No | `0.0.0.0` in the image | The address of the standalone server |
 | `CARTO_BASEMAPS_KEY` | No | Empty | A CARTO basemaps key, free at [carto.com/basemaps/apikey](https://www.carto.com/basemaps/apikey/). The web and the mobile app add it as `key=` to every request to `cartocdn.com`. CARTO now asks for a key on its raster maps and says the vector maps that My Tesla uses come next. Without a key the maps still load today. The key goes to each browser and phone, so it is public by nature: use one key for this dashboard only. |

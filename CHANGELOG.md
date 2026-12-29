@@ -4,6 +4,10 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Vers
 
 ## [Unreleased]
 
+### Removed
+
+- The demo and the main app send no visitor events.
+
 ## [2.5.0] - 2026-12-16
 
 ### Added

@@ -36,7 +36,7 @@ Open [Juniper](http://localhost:3000/cars/2) and use the car name to switch to H
 ## Deploy your own demo on Vercel
 
 1. Import the repository in Vercel. Vercel detects Next.js and Bun.
-2. Set `DEMO_MODE=1` and `DISPLAY_TIME_ZONE=America/Phoenix` for Production and Preview. Set `SITE_URL` to the URL of your demo server. For optional analytics in Production, see [Analytics on the demo site](#analytics-on-the-demo-site).
+2. Set `DEMO_MODE=1` and `DISPLAY_TIME_ZONE=America/Phoenix` for Production and Preview. Set `SITE_URL` to the URL of your demo server.
 3. Deploy. Each push to `main` deploys to production. Each push to another branch gets a preview URL.
 4. Add your domain in the project settings, and point a `CNAME` record at `cname.vercel-dns.com`.
 5. Set the `vercel.app` domain of the project to redirect to your domain with status 308. Then the site has one public address.
@@ -68,27 +68,3 @@ The [Open Graph image](../src/app/opengraph-image.jpg) and [X card](../src/app/t
 The script also writes `docs/images/social-preview.png` at 1280 × 640. GitHub has no API for the repository social preview. Upload the file by hand: open the repository settings, then Social preview, then Edit.
 
 Messaging apps keep a preview for days. After an image change, refresh the preview in the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). WhatsApp uses the same data.
-
-## Analytics on the demo site
-
-The static landing page has analytics off. A demo server can count visits with [Open Analytics](https://github.com/openlabs-so/openanalytics). [Decision 0009](decisions/0009-demo-analytics.md) explains the limits.
-
-1. Make a site in Open Analytics, and allow only your demo domain.
-2. Set `OPEN_ANALYTICS_URL` to the collector and `OPEN_ANALYTICS_KEY` to the public tracking key, for Production only.
-3. Deploy. The root layout then loads `oa.js` from the collector, with Do Not Track and Global Privacy Control respected. The landing page footer says that the site counts visits.
-
-The tracker counts page views and tab changes. See [analytics.ts](../src/lib/analytics.ts) for the event names. The reports use these names and properties.
-
-| Event | Action and property |
-|---|---|
-| `demo_open` | Open the demo. `place` is `header`, `hero` or `cta`. |
-| `install_open` | Open the install guide. `place` is `hero`, `self_host` or `banner`. |
-| `github_open` | Open the repository. `place` is `header` or `footer`. |
-| `docs_open` | Open the docs. `place` is `nav` or `footer`. |
-| `section_jump` | Select a page section. `section` names the target. |
-| `landing_open` | Return to the landing page from the demo. |
-| `outbound_click` | Open the license or TeslaMate. `host` names the destination. |
-| `settings_change` | Change a preference. `setting` names the key. |
-| `theme_change` | Switch the landing page theme. `theme` names the choice. |
-
-Links use the `data-oa-event` attribute. Settings calls `trackEvent()`. With analytics off, this function sends nothing.

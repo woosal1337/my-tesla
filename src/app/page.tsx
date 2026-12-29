@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { EmptyState } from "@/components/empty-state";
-import { readAnalyticsConfig } from "@/lib/analytics";
 import { Landing } from "@/components/landing/landing";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { carPath } from "@/lib/car-slug";
@@ -60,7 +59,6 @@ export default async function Home() {
         />
         <Landing
           stars={await repositoryStars()}
-          counted={readAnalyticsConfig(process.env) !== null}
           themeToggle={<ThemeToggle />}
         />
       </>
